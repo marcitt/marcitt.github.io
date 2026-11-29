@@ -56,7 +56,7 @@ Body text (render `[[key]]` links as above):
 ## Experience page
 
 ### Views
-Two views: "Chronological" and "By type" - use segmented control style.
+Two views: "Chronological" and "By type" - use segmented control style (content-width, no gaps between segments).
 
 ### Tags / filters
 Tags: `education` `research` `teaching` `volunteering` `industry` `enterprise` `coursework`
@@ -66,7 +66,7 @@ Tags: `education` `research` `teaching` `volunteering` `industry` `enterprise` `
 - Default off: `enterprise` `coursework`
 - An entry is visible if **at least one** of its tags is toggled on (OR relationship).
 - If all tags are off, display: "No entries match the current filters."
-- Include "All on" and "All off" controls.
+- Include "All on" and "All off" controls, on the same line as the tag toggles.
 - In "By type" view, assign each entry to its **first** tag only (no duplicates).
 
 ### Detail toggle
@@ -102,11 +102,13 @@ Format external links as: `fndhope.org ↗`
 
 ### Layout
 - The left edge of the first nav item must be flush with the left edge of the page content — no extra padding or margin offsetting either side.
+- Nav active item: subtle grey shading with an inset look, no underline.
 
 ### Typography
 - Headings: Lora
 - Body / UI: `system-ui`
 - Do not use DM Sans.
+- Site name: Lora, larger than page headings.
 - Use sentence case for all page headings and section headings.
 - All inline hyperlinks are underlined.
 
@@ -129,6 +131,7 @@ links:      #054FA4
 
 - Use palette colours for experience tag chips. Avoid colours too similar to the accent colour.
 - Links: subtle colour (not black, not bold).
+- One UI accent only: a subtle blue (selected segment, detail toggle on-state, details text border). Tag colours are the only other colour.
 - Do not use black as a fill colour anywhere.
 
 ### Tag chips
@@ -136,12 +139,14 @@ links:      #054FA4
 - Small size.
 - On state: clearly shaded with the tag's palette colour.
 - Off state: subtly visible (e.g. low-opacity or greyed out).
+- Hover: a small playful tilt (disabled under reduced motion).
 
 ### Separator lines
 - A separator sits **between** adjacent items only.
 - Never before the first item in a group.
 - Never after the last item in a group.
 - Two separators must never be adjacent (nothing visible between them).
+- Solid lines separate list items. Dashed lines mark structural boundaries (under the nav, under the sticky detail toggle).
 
 ### Style
 Minimal and clean, but with a bit of fun — human-made and slightly scrappy. Prioritize symmetry, alignment of elements and good use of white space and spacing.
