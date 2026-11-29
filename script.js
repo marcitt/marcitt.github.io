@@ -4,7 +4,28 @@ const TAGS = ["education", "research", "teaching", "volunteering", "industry", "
 const DEFAULT_ON = ["education", "research", "teaching", "volunteering", "industry"];
 const PAGES = ["about", "experience", "footprint", "entities"];
 
-const state = { view: "chrono", tags: new Set(DEFAULT_ON) };
+/* ---------- Session persistence ---------- */
+const SS_KEY = "marci-state";
+
+function loadSession() {
+  try {
+    const raw = sessionStorage.getItem(SS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch { return {}; }
+}
+
+function saveSession(patch) {
+  try {
+    const current = loadSession();
+    sessionStorage.setItem(SS_KEY, JSON.stringify({ ...current, ...patch }));
+  } catch { /* storage unavailable */ }
+}
+
+const _session = loadSession();
+const state = {
+  view: _session.view || "chrono",
+  tags: new Set(_session.tags || DEFAULT_ON),
+};
 let entities = {};      // flat lookup: key -> entity (keys are unique across categories)
 let entityGroups = {};  // original categories, for the Entities page
 let experience = [];
@@ -62,13 +83,20 @@ function sortEntries(list) {
 }
 
 /* ---------- Routing ---------- */
-function showPage() {
+function showPage(restoreScroll) {
   const page = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "about";
   PAGES.forEach((p) => { $(`#page-${p}`).hidden = p !== page; });
   document.querySelectorAll("nav a").forEach((a) => {
     if (a.dataset.page === page) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
+  saveSession({ page });
+  if (restoreScroll) {
+    const session = loadSession();
+    if (session.scroll != null) {
+      requestAnimationFrame(() => { window.scrollTo(0, session.scroll); });
+    }
+  }
 }
 
 /* ---------- About ---------- */
@@ -78,7 +106,7 @@ function renderAbout() {
     "I am supervised by [[tim-neate]], and co-supervised by [[seray-ibrahim]].",
     "I previously graduated from [[imperial]] with a first class honours in [[design-engineering]] from the [[dyson-school]].",
   ];
-  $("#about-body").innerHTML = paras.map((p) => `<p>${linkify(p)}</p>`).join("");
+  $("#about-body").innerHTML = `<div class="about-info">${paras.map((p) => `<p>${linkify(p)}</p>`).join("")}</div>`;
 }
 
 /* ---------- Experience ---------- */
@@ -150,27 +178,34 @@ function setupExperienceControls() {
     const t = btn.dataset.tag;
     state.tags.has(t) ? state.tags.delete(t) : state.tags.add(t);
     btn.setAttribute("aria-pressed", state.tags.has(t));
+    saveSession({ tags: [...state.tags] });
     renderExperience();
   });
 
-  $("#all-on").addEventListener("click", () => { state.tags = new Set(TAGS); renderTagButtons(); renderExperience(); });
-  $("#all-off").addEventListener("click", () => { state.tags = new Set(); renderTagButtons(); renderExperience(); });
+  $("#all-on").addEventListener("click", () => { state.tags = new Set(TAGS); saveSession({ tags: [...state.tags] }); renderTagButtons(); renderExperience(); });
+  $("#all-off").addEventListener("click", () => { state.tags = new Set(); saveSession({ tags: [] }); renderTagButtons(); renderExperience(); });
 
   document.querySelectorAll("[data-view]").forEach((btn) =>
     btn.addEventListener("click", () => {
       state.view = btn.dataset.view;
       document.querySelectorAll("[data-view]").forEach((b) =>
         b.setAttribute("aria-pressed", b === btn));
+      saveSession({ view: state.view });
       renderExperience();
     })
   );
 
   // Detail toggle only flips a class: no re-render.
   const toggle = $("#detail-toggle");
+  // Restore detail toggle from session
+  const sessionDetail = loadSession().detailOn === true;
+  toggle.setAttribute("aria-checked", sessionDetail);
+  $("#page-experience").classList.toggle("show-details", sessionDetail);
   toggle.addEventListener("click", () => {
     const on = toggle.getAttribute("aria-checked") !== "true";
     toggle.setAttribute("aria-checked", on);
     $("#page-experience").classList.toggle("show-details", on);
+    saveSession({ detailOn: on });
   });
 }
 
@@ -194,8 +229,11 @@ function renderEntities() {
   $("#entities-list").innerHTML = Object.entries(entityGroups).map(([category, items]) => `
     <h2>${cap(category)}</h2>
     <ul>${Object.values(items).map((e) => `
-      <li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a>${
-        e.about ? ` <span class="about">${esc(e.about)}</span>` : ""}</li>`).join("")}
+      <li>
+        <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a>${
+        e.short ? ` <span class="entity-short">${esc(e.short)}</span>` : ""}${
+        e.about ? ` <span class="about">${esc(e.about)}</span>` : ""}
+      </li>`).join("")}
     </ul>`).join("");
 }
 
@@ -222,11 +260,27 @@ async function init() {
   }
   renderAbout();
   setupExperienceControls();
+
+  // Restore view segmented button state
+  document.querySelectorAll("[data-view]").forEach((b) =>
+    b.setAttribute("aria-pressed", b.dataset.view === state.view));
+
   renderExperience();
   renderFootprint();
   renderEntities();
-  showPage();
+
+  // If no hash in URL but session has a saved page, navigate to it
+  const session = loadSession();
+  if (!location.hash && session.page && session.page !== "about") {
+    location.hash = session.page;
+  }
+  showPage(true);
+
+  // Save scroll position continuously
+  window.addEventListener("scroll", () => {
+    saveSession({ scroll: window.scrollY });
+  }, { passive: true });
 }
 
-window.addEventListener("hashchange", showPage);
+window.addEventListener("hashchange", () => showPage(false));
 init();
