@@ -58,7 +58,7 @@ function renderEntities(el) {
       ${e.about ? `<p class="about-note">${esc(e.about)}</p>` : ''}</li>`).join('');
     return `<h2>${label}</h2><ul class="list">${items}</ul>`;
   }).join('');
-  el.innerHTML = `<h1>Named entities referenced across this website.</h1>${groups}`;
+  el.innerHTML = `<h1>Entities</h1><p class="note">Named entities referenced across this website.</p>${groups}`;
 }
 
 function renderFootprint(el) {
@@ -72,14 +72,14 @@ function renderFootprint(el) {
       ${f.descriptor ? `<p>${linkify(f.descriptor)}</p>` : ''}
       ${links ? `<div class="links">${links}</div>` : ''}</div></li>`;
   }).join('');
-  el.innerHTML = `<h1>Probably everywhere else you may find me outside this website.</h1><ul class="list">${items}</ul>`;
+  el.innerHTML = `<h1>Digital footprint</h1><p class="note">Probably everywhere else you may find me outside this website.</p><ul class="list">${items}</ul>`;
 }
 
 function renderExperience(el) {
   el.innerHTML = `
     <h1>My experience</h1>
     <div class="controls">
-      <div class="row segmented" id="views" role="group" aria-label="View">
+      <div class="segmented" id="views" role="group" aria-label="View">
         <button data-view="chrono">Chronological</button>
         <button data-view="type">By type</button>
       </div>
@@ -122,10 +122,11 @@ function syncControls(el) {
 
 function entryHTML(e) {
   const orgs = (e.orgs || []).map(k => flat[k] ? flat[k].name : k).join(', ');
-  return `<li class="entry">
+  return `<li class="entry" ${tagVar(e.tags[0])}>
     <div class="dates"><span>${fmtDate(e.start)}</span><span>${fmtDate(e.end)}</span><span class="dur">${fmtDuration(months(e))}</span></div>
     <div><h3>${esc(e.title)}</h3>
       ${orgs ? `<div class="orgs">${esc(orgs)}</div>` : ''}
+      <div class="tags">${e.tags.map(t => `<span class="tag" ${tagVar(t)}>${t}</span>`).join('')}</div>
       ${e.descriptor ? `<p>${linkify(e.descriptor)}</p>` : ''}
       ${e.details ? `<p class="details">${linkify(e.details)}</p>` : ''}</div></li>`;
 }
