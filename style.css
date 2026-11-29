@@ -92,11 +92,25 @@ button.chip:hover { transform: rotate(-3deg); }
 .group h2 { border-left: 6px solid var(--c); padding-left: .6rem; }
 .empty { color: var(--muted); margin-top: 1rem; }
 
+/* ---------- About ---------- */
+.about-info { margin-top: .5rem; }
+.about-info p { font-size: .88rem; color: var(--muted); margin: .3rem 0 0; line-height: 1.6; }
+.about-info a { color: var(--link); }
+
 /* ---------- Entities ---------- */
 #entities-list h2 { margin: 1.5rem 0 .5rem; }
 #entities-list ul { list-style: none; padding: 0; margin: 0; }
 #entities-list li { padding: .25rem 0; }
 #entities-list .about { color: var(--muted); font-size: .85rem; }
+.entity-short {
+  font-family: var(--font-head);
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: .01em;
+  margin-left: .35rem;
+  font-style: italic;
+}
 
 @media (prefers-reduced-motion: reduce) {
   button.chip:hover { transform: none; }
