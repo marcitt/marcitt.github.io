@@ -1,0 +1,149 @@
+{
+  "_comment": "Entity registry. Each key is used in [[double-bracket]] links inside experience descriptors and details.",
+
+  "institutions": {
+    "kcl": {
+      "name": "King's College London",
+      "url": "https://www.kcl.ac.uk/"
+    },
+    "imperial": {
+      "name": "Imperial College London",
+      "url": "https://www.imperial.ac.uk/"
+    },
+    "birmingham": {
+      "name": "University of Birmingham",
+      "url": "https://www.birmingham.ac.uk/"
+    },
+    "drive-health": {
+      "name": "EPSRC Centre for Doctoral Training in Data-Driven Health",
+      "short": "DRIVE-Health",
+      "url": "https://www.drive-health.org.uk",
+      "about": "EPSRC-funded CDT focused on data-driven approaches to health research, run by King's College London."
+    },
+    "google-deepmind": {
+      "name": "Google DeepMind",
+      "url": "https://deepmind.google/"
+    }
+  },
+
+  "departments": {
+    "kcl-informatics": {
+      "name": "Department of Informatics",
+      "url": "https://www.kcl.ac.uk/informatics"
+    },
+    "dyson-school": {
+      "name": "Dyson School of Design Engineering",
+      "url": "https://www.imperial.ac.uk/design-engineering/"
+    },
+    "imperial-enterprise-lab": {
+      "name": "Imperial College Enterprise Lab",
+      "url": "https://www.imperialenterpriselab.com/"
+    }
+  },
+
+  "degrees": {
+    "design-engineering": {
+      "name": "Design Engineering (MEng)",
+      "url": "https://www.imperial.ac.uk/design-engineering/study/meng/"
+    }
+  },
+
+  "groups": {
+    "hcc-group": {
+      "name": "Human-Centred Computing Group",
+      "short": "HCC Group",
+      "url": "https://www.kingshcc.org/index.html"
+    },
+    "tact": {
+      "name": "Total Communications Technologies to Support Accessible Communication",
+      "short": "TACT",
+      "url": "https://tactproject.uk"
+    },
+    "vr-lab": {
+      "name": "VR Lab",
+      "url": "https://virtualrealitylab.netlify.app/"
+    }
+  },
+
+  "people": {
+    "tim-neate": {
+      "name": "Dr. Timothy Neate",
+      "url": "https://tdjneate.github.io/"
+    },
+    "seray-ibrahim": {
+      "name": "Dr. Seray Ibrahim",
+      "url": "https://www.kcl.ac.uk/people/seray-ibrahim"
+    },
+    "di-luca": {
+      "name": "Dr. Massimiliano Di Luca",
+      "url": "https://www.birmingham.ac.uk/staff/profiles/computer-science/di-luca-massimiliano"
+    }
+  },
+
+  "programmes": {
+    "deepmind-rr": {
+      "name": "Google DeepMind Research Ready Programme",
+      "url": "https://raeng.org.uk/programmes-and-prizes/programmes/uk-grants-and-prizes/support-for-research/research-ready/"
+    },
+    "bsure": {
+      "name": "Birmingham Summer Undergraduate Research Experience",
+      "short": "BSURE",
+      "url": "https://www.birmingham.ac.uk/about/college-of-engineering-and-physical-sciences/computer-science/about/bsure"
+    },
+    "urop-programme": {
+      "name": "Undergraduate Research Opportunities Programme",
+      "short": "UROP",
+      "url": "https://www.imperial.ac.uk/urop/"
+    },
+    "we-innovate": {
+      "name": "WE Innovate",
+      "url": "https://www.imperial.ac.uk/enterprise/staff/we-innovate/"
+    },
+    "vcc-programme": {
+      "name": "Venture Catalyst Challenge",
+      "short": "VCC",
+      "url": "https://www.imperialenterpriselab.com/programmes/vcc/"
+    },
+    "hem": {
+      "name": "Home Energy Model",
+      "url": "https://www.gov.uk/government/consultations/home-energy-model-replacement-for-the-standard-assessment-procedure-sap",
+      "about": "UK Government's open-source Python simulation software replacing the Standard Assessment Procedure (SAP), built to support the transition to net-zero."
+    }
+  },
+
+  "roles": {
+    "student-ambassador": {
+      "name": "Student Ambassador programme",
+      "url": "https://www.imperial.ac.uk/be-inspired/volunteering/outreach-student-ambassadors/"
+    }
+  },
+
+  "organisations": {
+    "fnd-hope": {
+      "name": "FND Hope",
+      "url": "https://fndhope.org/"
+    },
+    "hda": {
+      "name": "Huntington's Disease Association",
+      "short": "HDA",
+      "url": "https://www.hda.org.uk/"
+    },
+    "bounceback": {
+      "name": "Bounceback Food CIC",
+      "url": "https://bouncebackfood.co.uk/",
+      "about": "Community interest company addressing food poverty through community food programmes."
+    },
+    "blueshift": {
+      "name": "BlueShift Education",
+      "url": "https://www.blueshift.education/"
+    },
+    "q-bot": {
+      "name": "Q-Bot",
+      "url": "https://www.q-bot.co/"
+    },
+    "conclude": {
+      "name": "Conclude",
+      "url": "https://www.weareconclude.com/"
+    }
+  }
+}

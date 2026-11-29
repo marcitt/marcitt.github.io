@@ -1,0 +1,160 @@
+# Professional website — specification
+Personal professional website for Marci Talbot.
+
+Data files are the only files edited regularly by the author.
+The renderer (`index.html`) fetches them at load time.
+
+## Data files
+
+- `entities.json` — named entities used for consistent inline hyperlinks across all pages
+- `experience.json` — experience entries (education, employment, projects)
+- `digitalfootprint.json` — anywhere I appear on the web outside this website
+
+## Deployment
+
+GitHub Pages. No build step.
+
+---
+
+## Pages
+
+- About me
+- My experience
+- Digital footprint
+- Entities
+
+---
+
+## Entities page
+
+Heading: "Named entities referenced across this website."
+
+**Categories:** `institution` `department` `degree` `group` `people` `programme` `role` `organisation`
+
+- Keys are kebab-case and unique across all categories.
+- Do not display the internal entity keys.
+- Display as a flat vertical list, grouped by category.
+
+**Inline links (`[[key]]` syntax):**  
+In any `descriptor` or `details` field, `[[key]]` renders as a hyperlink.  
+Anchor text: `short` if present, else `name`. Opens in a new tab. Always underlined.
+
+---
+
+## About me page
+
+Body text (render `[[key]]` links as above):
+
+> I am currently a PhD student in the [[kcl-informatics]] at [[kcl]], funded by [[drive-health]].
+>
+> I am supervised by [[tim-neate]], and co-supervised by [[seray-ibrahim]].
+>
+> I previously graduated from [[imperial]] with a first class honours in [[design-engineering]] from the [[dyson-school]].
+
+---
+
+## Experience page
+
+### Views
+Two views: "Chronological" and "By type" - use segmented control style.
+
+### Tags / filters
+Tags: `education` `research` `teaching` `volunteering` `industry` `enterprise` `coursework`
+
+- One toggle button per tag.
+- Default on: `education` `research` `teaching` `volunteering` `industry`
+- Default off: `enterprise` `coursework`
+- An entry is visible if **at least one** of its tags is toggled on (OR relationship).
+- If all tags are off, display: "No entries match the current filters."
+- Include "All on" and "All off" controls.
+- In "By type" view, assign each entry to its **first** tag only (no duplicates).
+
+### Detail toggle
+- Sticky (follows scroll). Two states: off (default) / on.
+- When on, show `details` fields in addition to `descriptor`.
+- Toggle in place — no re-render.
+
+### Sorting (applies within every view and group)
+1. Ongoing entries first, sorted by start date descending.
+2. Then completed entries, sorted by start date descending.
+
+### Duration
+- Months between `start` and `end` (use current date if ongoing). Minimum 1.
+- Format: `Nmo` if under 12 months; `Nyr` or `Nyr Nmo` at 12+.
+- Shown inline in the date column.
+- Start date and end date are stacked (one above the other) to avoid overflow.
+
+### Organisation display
+- In the entry subheading: plain text, no hyperlink.
+- In `descriptor` and `details` fields: hyperlinked via `[[key]]` syntax.
+
+---
+
+## Digital footprint page
+
+Heading: "Probably everywhere else you may find me outside this website."
+
+Format external links as: `fndhope.org ↗`
+
+---
+
+## Visual design
+
+### Layout
+- The left edge of the first nav item must be flush with the left edge of the page content — no extra padding or margin offsetting either side.
+
+### Typography
+- Headings: Lora
+- Body / UI: `system-ui`
+- Do not use DM Sans.
+- Use sentence case for all page headings and section headings.
+- All inline hyperlinks are underlined.
+
+### Colour
+Background: `#FDFDFC`
+
+Palette (for reference and tag colours):
+```
+salmon_red: #EE847D
+coral:      #F1A081
+peach:      #F6C788
+sage_green: #B0D8A8
+teal_green: #A1D0C2
+mint:       #B3E2D5
+sky_blue:   #C1DCEA
+mid_blue:   #9EC2DF
+pink:       #ECB3D0
+links:      #054FA4
+```
+
+- Use palette colours for experience tag chips. Avoid colours too similar to the accent colour.
+- Links: subtle colour (not black, not bold).
+- Do not use black as a fill colour anywhere.
+
+### Tag chips
+- Straight edges, no border-radius, no drop shadow.
+- Small size.
+- On state: clearly shaded with the tag's palette colour.
+- Off state: subtly visible (e.g. low-opacity or greyed out).
+
+### Separator lines
+- A separator sits **between** adjacent items only.
+- Never before the first item in a group.
+- Never after the last item in a group.
+- Two separators must never be adjacent (nothing visible between them).
+
+### Style
+Minimal and clean, but with a bit of fun — human-made and slightly scrappy. Prioritize symmetry, alignment of elements and good use of white space and spacing.
+
+---
+
+## Output
+
+Keep HTML, CSS, and JS in separate files. Prioritise simplicity and readability so styling and layout are easy to tweak later.
+
+Deliver:
+- Reasoning steps
+- Design decisions
+- `index.html`
+- `style.css`
+- `script.js`

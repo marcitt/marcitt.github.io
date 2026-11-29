@@ -1,0 +1,129 @@
+{
+  "_comment": "Experience entries. Tags: education | research | teaching | volunteering | industry | enterprise | coursework. Dates: YYYY-MM or 'ongoing'. Use [[entity-key]] in descriptor/details to link to entities.json.",
+
+  "entries": [
+
+    {
+      "id": "kcl-phd",
+      "title": "Computer Science (MPhil/PhD)",
+      "tags": ["education"],
+      "orgs": ["kcl"],
+      "start": "2026-10",
+      "end": "ongoing"
+    },
+
+    {
+      "id": "imperial-meng",
+      "title": "Design Engineering (MEng)",
+      "tags": ["education"],
+      "orgs": ["imperial", "dyson-school"],
+      "start": "2021-10",
+      "end": "2026-06",
+      "descriptor": "Four-year integrated master's at the [[dyson-school]], [[imperial]]. Graduated with First Class Honours.",
+      "details": "Relevant modules: Computing 1: Introduction to Scientific Computing (88%, A*), Data Science (86%, A*), Robotics 1 (82%, A+), Engineering Mathematics (79%, A+), Computing 2: Applications (79%, A+), Sensing and Internet of Things (75%, A), Machine Learning (73%, A−), Design of Visual Systems / Computer Vision (70%, B+), Robotics 2: Applied Robotics (69%, B+)."
+    },
+
+    {
+      "id": "masters-project",
+      "title": "Master's Project",
+      "tags": ["coursework"],
+      "orgs": ["imperial", "dyson-school"],
+      "start": "2025-10",
+      "end": "2026-06",
+      "descriptor": "Final-year research project."
+    },
+
+    {
+      "id": "deepmind-research-ready",
+      "title": "Machine Learning Research Internship",
+      "tags": ["research"],
+      "orgs": ["birmingham", "google-deepmind"],
+      "start": "2026-06",
+      "end": "2026-08",
+      "descriptor": "Machine learning research internship at the [[vr-lab]], [[birmingham]], led by [[di-luca]], through the [[deepmind-rr]]."
+    },
+
+    {
+      "id": "urop",
+      "title": "Undergraduate Research Opportunities Programme",
+      "tags": ["research"],
+      "orgs": ["imperial"],
+      "start": "2023-07",
+      "end": "2023-09",
+      "descriptor": "Completed the [[urop-programme]] at [[imperial]]."
+    },
+
+    {
+      "id": "q-bot-internship",
+      "title": "Research Software Engineering Internship",
+      "tags": ["industry"],
+      "orgs": ["q-bot"],
+      "start": "2024-08",
+      "end": "2024-09",
+      "descriptor": "Research software engineering internship at [[q-bot]] on the UK Government's open-source [[hem]]."
+    },
+
+    {
+      "id": "ug-ta",
+      "title": "Undergraduate Teaching Assistant",
+      "tags": ["teaching"],
+      "orgs": ["imperial", "dyson-school"],
+      "start": "2022-10",
+      "end": "2026-06",
+      "descriptor": "Teaching assistant at the [[dyson-school]], [[imperial]].",
+      "details": "Mathematics & Introduction to Scientific Computing (2021/22); Data Science (2024/25; 2025/26); Computing Applications (2022/23; 2024/25; 2025/26)."
+    },
+
+    {
+      "id": "student-ambassador",
+      "title": "Student Ambassador",
+      "tags": ["teaching"],
+      "orgs": ["imperial"],
+      "start": "2022-11",
+      "end": "2026-11",
+      "descriptor": "Supported access to education for students from under-represented backgrounds as a [[student-ambassador]] for [[imperial]].",
+      "details": "Campus tours; outreach workshops for prospective students (e.g. encouraging women in maths and STEM); school visits; STEM workshops covering practical maths and physics activities; makerspace sessions (3D printing, CAD); open days; mock interviews; higher education fairs."
+    },
+
+    {
+      "id": "fnd-hope-volunteer",
+      "title": "Research Collective Volunteer",
+      "tags": ["volunteering"],
+      "orgs": ["fnd-hope"],
+      "start": "2026-08",
+      "end": "ongoing",
+      "descriptor": "Volunteer with the [[fnd-hope]] Research Collective."
+    },
+
+    {
+      "id": "cto",
+      "title": "Chief Technical Officer & Research Lead",
+      "tags": ["enterprise"],
+      "orgs": ["conclude"],
+      "start": "2024-10",
+      "end": "ongoing",
+      "descriptor": "CTO and Research Lead at [[conclude]], a platform that helps families manage legal, financial and bureaucratic tasks after a death, with empathy."
+    },
+
+    {
+      "id": "we-innovate-accelerator",
+      "title": "WE Innovate Accelerator",
+      "tags": ["enterprise"],
+      "orgs": ["conclude", "imperial-enterprise-lab"],
+      "start": "2025-01",
+      "end": "2025-06",
+      "descriptor": "[[conclude]] accepted onto the [[we-innovate]] accelerator at [[imperial-enterprise-lab]]."
+    },
+
+    {
+      "id": "vcc",
+      "title": "Venture Catalyst Challenge",
+      "tags": ["enterprise"],
+      "orgs": ["conclude", "imperial-enterprise-lab"],
+      "start": "2025-08",
+      "end": "2025-11",
+      "descriptor": "[[conclude]] competed in the [[vcc-programme]] at [[imperial-enterprise-lab]]."
+    }
+
+  ]
+}

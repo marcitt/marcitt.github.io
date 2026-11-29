@@ -1,0 +1,103 @@
+[
+    {
+        "id": "2026-10-graduation-post",
+        "date": "2026-10",
+        "title": "Graduation",
+        "descriptor": "",
+        "links": []
+    },
+    {
+        "id": "2026-10-conclude",
+        "date": "2026-10",
+        "title": "Conclude — Cohort Announcement",
+        "descriptor": "Conclude cohort announcement.",
+        "links": [
+            "https://www.instagram.com/p/DF5V_tRTM7D/?img_index=10"
+        ]
+    },
+    {
+        "id": "2026-10-fnd-hope",
+        "date": "2026-10",
+        "title": "FND Hope — Research Advancement",
+        "descriptor": "",
+        "links": [
+            "https://fndhope.org/fnd-research/advance-research/"
+        ]
+    },
+    {
+        "id": "2026-10-hda",
+        "date": "2026-10",
+        "title": "HDA — Speech Accessibility Tools Research",
+        "descriptor": "",
+        "links": [
+            "https://www.hda.org.uk/seecmsdownload/557/Speech%20accessibility%20tools%20for%20creative%20design%20-%20recruitment%20advertisement.pdf"
+        ]
+    },
+    {
+        "id": "2026-10-lauren-dennis-award",
+        "date": "2026-10",
+        "title": "Lauren Dennis Award",
+        "descriptor": "",
+        "links": [
+            "https://www.imperial.ac.uk/news/264813/lingerie-climate-proof-farming-startups-prizes-we/",
+            "https://www.linkedin.com/posts/deseng-imperial_designengineering-weinnovate2025-womeninstem-activity-7341481996784664576-1Nzr",
+            "https://www.linkedin.com/posts/nora-peiqi-luo_weinnovate-dysonschool-imperialcollege-activity-7337490040106737664-IouA",
+            "https://www.linkedin.com/posts/maryamfetanat_thrilled-to-share-that-conclude-won-the-lauren-ugcPost-7337242222884540416-I7Ph"
+        ]
+    },
+    {
+        "id": "2025-10-icu-elections",
+        "date": "2025-10",
+        "title": "ICU Departmental Wellbeing Rep Election",
+        "descriptor": "Runner-up in the 2025 Design Engineering (UG) Departmental Wellbeing Representative election.",
+        "links": [
+            "https://www.imperialcollegeunion.org/blog/le25-results"
+        ]
+    },
+    {
+        "id": "2023-06-ewb-challenge",
+        "date": "2023-06",
+        "title": "Engineers Without Borders Challenge",
+        "descriptor": "Team qualified for the UK and Ireland Grand Finals 2023.",
+        "links": [
+            "https://www.imperial.ac.uk/media/imperial-college/administration-and-support-services/clcc/public/2223-Annual-Report-vF2.pdf"
+        ]
+    },
+    {
+        "id": "2023-10-ibm-datathon",
+        "date": "2023-10",
+        "title": "IBM Z Datathon 2023",
+        "descriptor": "Team built an eye disease recognition machine learning model at the 2023 IBM Z Datathon. Presented work on Aeroponic Towers for food security in Scotland. Team project ranked 36 out of 8600 across the UK and Ireland.",
+        "links": [
+            "https://devpost.com/marcitalbot21/challenges"
+        ]
+    },
+    {
+        "id": "2022-06-deans-list",
+        "date": "2022-06",
+        "title": "Dean's List — Year 1",
+        "descriptor": "Dean's List at the [[dyson-school]]: top 10% of the cohort in Year 1 (2021/22).",
+        "links": [
+            "https://www.imperial.ac.uk/design-engineering/study/meng/student-prizes/"
+        ]
+    },
+    {
+        "id": "2021-08-southwark-alevels",
+        "date": "2021-08",
+        "title": "Southwark A-Level Achievement Feature",
+        "descriptor": "Featured on a webpage celebrating A-Level achievement and university progression in Southwark.",
+        "links": [
+            "https://southwarknews.co.uk/area/southwark/a-level-results-day/"
+        ]
+    },
+    {
+        "id": "2019-08-southwark-gcses",
+        "date": "2019-08",
+        "title": "Southwark GCSE Achievement Feature",
+        "descriptor": "Featured on several webpages celebrating GCSE achievement across Southwark.",
+        "links": [
+            "https://www.southwark.gov.uk/news/2019/southwark-students-celebrate-gcse-results",
+            "https://southwarknews.co.uk/area/southwark/a-level-results-day/"
+        ]
+    }
+]
