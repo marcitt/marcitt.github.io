@@ -27,13 +27,16 @@ GitHub Pages. No build step.
 
 ## Entities page
 
-Heading: "Named entities referenced across this website."
+No page heading (the nav already names the page).  
+Note: "Named entities referenced across this website."
 
 **Categories:** `institution` `department` `degree` `group` `people` `programme` `role` `organisation`
 
 - Keys are kebab-case and unique across all categories.
 - Do not display the internal entity keys.
 - Display as a flat vertical list, grouped by category.
+- Start the `about` information on a newline and use a smaller grey font.
+- Include the short name in styling - use a different font to differentiate
 
 **Inline links (`[[key]]` syntax):**  
 In any `descriptor` or `details` field, `[[key]]` renders as a hyperlink.  
@@ -43,6 +46,7 @@ Anchor text: `short` if present, else `name`. Opens in a new tab. Always underli
 
 ## About me page
 
+Heading: "About me" (the only page with a heading).  
 Body text (render `[[key]]` links as above):
 
 > I am currently a PhD student in the [[kcl-informatics]] at [[kcl]], funded by [[drive-health]].
@@ -54,6 +58,8 @@ Body text (render `[[key]]` links as above):
 ---
 
 ## Experience page
+
+No page heading (the nav already names the page).
 
 ### Views
 Two views: "Chronological" and "By type" - use segmented control style (content-width, no gaps between segments).
@@ -69,9 +75,14 @@ Tags: `education` `research` `teaching` `volunteering` `industry` `enterprise` `
 - Include "All on" and "All off" controls, on the same line as the tag toggles.
 - In "By type" view, assign each entry to its **first** tag only (no duplicates).
 
+### Tags on entries
+- **Chronological view:** every entry shows its tag chip(s), so entries can be told apart at a glance.
+- **By type view:** entries do **not** show tag chips. Instead, each group has a section heading carrying that tag's palette colour as a coloured accent.
+
 ### Detail toggle
 - Sticky (follows scroll). Two states: off (default) / on.
 - When on, show `details` fields in addition to `descriptor`.
+- Details text has a left bar in the entry's first-tag colour.
 - Toggle in place — no re-render.
 
 ### Sorting (applies within every view and group)
@@ -92,7 +103,8 @@ Tags: `education` `research` `teaching` `volunteering` `industry` `enterprise` `
 
 ## Digital footprint page
 
-Heading: "Probably everywhere else you may find me outside this website."
+No page heading (the nav already names the page).  
+Note: "Other places I pop up outside this website."
 
 Format external links as: `fndhope.org ↗`
 
@@ -102,13 +114,15 @@ Format external links as: `fndhope.org ↗`
 
 ### Layout
 - The left edge of the first nav item must be flush with the left edge of the page content — no extra padding or margin offsetting either side.
-- Nav active item: subtle grey shading with an inset look, no underline.
+- Nav active item: flat grey fill with a thin darker grey 1px border to give a subtle inset look. No underline.
+- Keep everything flat: no drop shadows, inner shadows, gradients or 3D effects anywhere (nav, buttons, chips, toggles).
 
 ### Typography
 - Headings: Lora
 - Body / UI: `system-ui`
 - Do not use DM Sans.
 - Site name: Lora, larger than page headings.
+- Notes (small asides at the top of a page): small, muted, italic, not headings.
 - Use sentence case for all page headings and section headings.
 - All inline hyperlinks are underlined.
 
@@ -117,7 +131,7 @@ Background: `#FDFDFC`
 
 Palette (for reference and tag colours):
 ```
-salmon_red: #EE847D
+salmon_red: #e99b95
 coral:      #F1A081
 peach:      #F6C788
 sage_green: #B0D8A8
@@ -126,16 +140,18 @@ mint:       #B3E2D5
 sky_blue:   #C1DCEA
 mid_blue:   #9EC2DF
 pink:       #ECB3D0
-links:      #054FA4
+links:      #4d75a2
 ```
 
 - Use palette colours for experience tag chips. Avoid colours too similar to the accent colour.
+- Tag colours run red → blue in tag order: `education` salmon_red, `research` coral, `teaching` peach, `volunteering` sage_green, `industry` teal_green, `enterprise` sky_blue, `coursework` mid_blue.
 - Links: subtle colour (not black, not bold).
-- One UI accent only: a subtle blue (selected segment, detail toggle on-state, details text border). Tag colours are the only other colour.
+- One UI accent only: a subtle blue (selected segment, detail toggle on-state). Tag colours are the only other colour.
 - Do not use black as a fill colour anywhere.
+- Flat colour only: no gradients, shadows or bevels.
 
 ### Tag chips
-- Straight edges, no border-radius, no drop shadow.
+- Straight edges, no border-radius, no shadow of any kind.
 - Small size.
 - On state: clearly shaded with the tag's palette colour.
 - Off state: subtly visible (e.g. low-opacity or greyed out).
@@ -152,6 +168,10 @@ links:      #054FA4
 Minimal and clean, but with a bit of fun — human-made and slightly scrappy. Prioritize symmetry, alignment of elements and good use of white space and spacing.
 
 ---
+
+## Other
+
+I want information to be cached, if the user refreshes a page the show detail toggle, and filtering will remain active and the page will remain in the same scroll spot.
 
 ## Output
 
