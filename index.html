@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,17 +10,54 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="wrap">
+  <div class="page">
     <header>
       <div class="site-name">Marci Talbot</div>
-      <nav id="nav" aria-label="Main">
+      <nav aria-label="Main">
         <a href="#about" data-page="about">About me</a>
         <a href="#experience" data-page="experience">My experience</a>
         <a href="#footprint" data-page="footprint">Digital footprint</a>
         <a href="#entities" data-page="entities">Entities</a>
       </nav>
     </header>
-    <main id="main"></main>
+
+    <main>
+      <section id="page-about" hidden>
+        <h1>About me</h1>
+        <div id="about-body"></div>
+      </section>
+
+      <section id="page-experience" hidden>
+        <div class="controls">
+          <div class="segmented" role="group" aria-label="View">
+            <button type="button" data-view="chrono" aria-pressed="true">Chronological</button>
+            <button type="button" data-view="type" aria-pressed="false">By type</button>
+          </div>
+          <div class="filters" role="group" aria-label="Filter by tag">
+            <span id="tag-buttons"></span>
+            <button type="button" class="link-button" id="all-on">All on</button>
+            <button type="button" class="link-button" id="all-off">All off</button>
+          </div>
+        </div>
+        <div class="detail-bar">
+          <button type="button" id="detail-toggle" class="switch" role="switch" aria-checked="false">
+            <span class="track"><span class="knob"></span></span>
+            <span>Show details</span>
+          </button>
+        </div>
+        <div id="experience-list"></div>
+      </section>
+
+      <section id="page-footprint" hidden>
+        <p class="note">Other places I pop up outside this website.</p>
+        <ul class="items" id="footprint-list"></ul>
+      </section>
+
+      <section id="page-entities" hidden>
+        <p class="note">Named entities referenced across this website.</p>
+        <div id="entities-list"></div>
+      </section>
+    </main>
   </div>
   <script src="script.js"></script>
 </body>

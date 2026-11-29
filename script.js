@@ -1,172 +1,232 @@
-/* ---------- Config ---------- */
-const TAGS = ['education', 'research', 'teaching', 'volunteering', 'industry', 'enterprise', 'coursework'];
-const DEFAULT_ON = ['education', 'research', 'teaching', 'volunteering', 'industry'];
-const CATEGORIES = [
-  ['institutions', 'Institutions'], ['departments', 'Departments'], ['degrees', 'Degrees'],
-  ['groups', 'Groups'], ['people', 'People'], ['programmes', 'Programmes'],
-  ['roles', 'Roles'], ['organisations', 'Organisations']
-];
-const ABOUT = [
-  'I am currently a PhD student in the [[kcl-informatics]] at [[kcl]], funded by [[drive-health]].',
-  'I am supervised by [[tim-neate]], and co-supervised by [[seray-ibrahim]].',
-  'I previously graduated from [[imperial]] with a first class honours in [[design-engineering]] from the [[dyson-school]].'
-];
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/* Renderer: fetches the data files and builds each page. No build step. */
 
-/* ---------- State ---------- */
-let entities = {}, flat = {}, experience = [], footprint = [];
-const state = { view: 'chrono', tags: new Set(DEFAULT_ON), details: false };
+const TAGS = ["education", "research", "teaching", "volunteering", "industry", "enterprise", "coursework"];
+const DEFAULT_ON = ["education", "research", "teaching", "volunteering", "industry"];
+const PAGES = ["about", "experience", "footprint", "entities"];
+
+const state = { view: "chrono", tags: new Set(DEFAULT_ON) };
+let entities = {};      // flat lookup: key -> entity (keys are unique across categories)
+let entityGroups = {};  // original categories, for the Entities page
+let experience = [];
+let footprint = [];
+
+const $ = (sel) => document.querySelector(sel);
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /* ---------- Helpers ---------- */
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
 
-// [[key]] -> hyperlink (short name if present, else name)
-function linkify(text = '') {
-  return esc(text).replace(/\[\[([\w-]+)\]\]/g, (_, key) => {
-    const e = flat[key];
-    if (!e) return esc(key);
+// Turns [[key]] into a hyperlink: short name if present, else name.
+function linkify(text) {
+  return esc(text).replace(/\[\[([^\]]+)\]\]/g, (match, key) => {
+    const e = entities[key];
+    if (!e) return match;
     return `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.short || e.name)}</a>`;
   });
 }
-const ym = s => { const [y, m] = s.split('-').map(Number); return y * 12 + m - 1; };
-const nowYm = () => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); };
-const months = e => Math.max(1, (e.end === 'ongoing' ? nowYm() : ym(e.end)) - ym(e.start));
-function fmtDuration(n) {
-  if (n < 12) return n + 'mo';
-  const y = Math.floor(n / 12), m = n % 12;
-  return m ? `${y}yr ${m}mo` : `${y}yr`;
-}
-const fmtDate = s => { if (s === 'ongoing') return 'Ongoing'; const [y, m] = s.split('-'); return `${MONTHS[m - 1]} ${y}`; };
-// ongoing first, then completed; each by start date descending
-const sortEntries = list => [...list].sort((a, b) => {
-  const oa = a.end === 'ongoing', ob = b.end === 'ongoing';
-  if (oa !== ob) return oa ? -1 : 1;
-  return b.start.localeCompare(a.start);
-});
-const tagVar = t => `style="--c: var(--tag-${t})"`;
 
-/* ---------- Pages ---------- */
-function renderAbout(el) {
-  el.innerHTML = `<h1>About me</h1>${ABOUT.map(p => `<p>${linkify(p)}</p>`).join('')}`;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function fmtDate(ym) {
+  const [y, m] = ym.split("-").map(Number);
+  return `${MONTHS[m - 1]} ${y}`;
 }
 
-function renderEntities(el) {
-  const groups = CATEGORIES.map(([key, label]) => {
-    const items = Object.values(entities[key] || {}).map(e => `
-      <li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a>${e.short ? ` (${esc(e.short)})` : ''}
-      ${e.about ? `<p class="about-note">${esc(e.about)}</p>` : ''}</li>`).join('');
-    return `<h2>${label}</h2><ul class="list">${items}</ul>`;
-  }).join('');
-  el.innerHTML = `<h1>Entities</h1><p class="note">Named entities referenced across this website.</p>${groups}`;
-}
-
-function renderFootprint(el) {
-  const items = [...footprint].sort((a, b) => b.date.localeCompare(a.date)).map(f => {
-    const links = (f.links || []).map(u => {
-      let host = u; try { host = new URL(u).hostname.replace(/^www\./, ''); } catch (_) {}
-      return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host)} ↗</a>`;
-    }).join('');
-    return `<li class="fp"><div class="date">${fmtDate(f.date)}</div><div>
-      <h3>${esc(f.title)}</h3>
-      ${f.descriptor ? `<p>${linkify(f.descriptor)}</p>` : ''}
-      ${links ? `<div class="links">${links}</div>` : ''}</div></li>`;
-  }).join('');
-  el.innerHTML = `<h1>Digital footprint</h1><p class="note">Probably everywhere else you may find me outside this website.</p><ul class="list">${items}</ul>`;
-}
-
-function renderExperience(el) {
-  el.innerHTML = `
-    <h1>My experience</h1>
-    <div class="controls">
-      <div class="segmented" id="views" role="group" aria-label="View">
-        <button data-view="chrono">Chronological</button>
-        <button data-view="type">By type</button>
-      </div>
-      <div class="row" id="chips">
-        ${TAGS.map(t => `<button class="chip" data-tag="${t}" ${tagVar(t)}>${t}</button>`).join('')}
-        <button class="textbtn" id="all-on">All on</button>
-        <button class="textbtn" id="all-off">All off</button>
-      </div>
-    </div>
-    <div class="sticky-bar">
-      <button class="switch" id="detail-switch"><span class="box"></span>Show details</button>
-    </div>
-    <div id="exp-list"></div>`;
-
-  el.querySelector('#views').onclick = e => {
-    const v = e.target.dataset.view; if (!v) return;
-    state.view = v; syncControls(el); renderExpList(el);
-  };
-  el.querySelector('#chips').onclick = e => {
-    const b = e.target;
-    if (b.id === 'all-on') state.tags = new Set(TAGS);
-    else if (b.id === 'all-off') state.tags = new Set();
-    else if (b.dataset.tag) state.tags.has(b.dataset.tag) ? state.tags.delete(b.dataset.tag) : state.tags.add(b.dataset.tag);
-    else return;
-    syncControls(el); renderExpList(el);
-  };
-  // toggles a class only: no re-render
-  el.querySelector('#detail-switch').onclick = () => {
-    state.details = !state.details; syncControls(el);
-    el.querySelector('#exp-list').classList.toggle('show-details', state.details);
-  };
-  syncControls(el); renderExpList(el);
-}
-
-function syncControls(el) {
-  el.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view));
-  el.querySelectorAll('[data-tag]').forEach(b => b.setAttribute('aria-pressed', state.tags.has(b.dataset.tag)));
-  el.querySelector('#detail-switch').setAttribute('aria-pressed', state.details);
-}
-
-function entryHTML(e) {
-  const orgs = (e.orgs || []).map(k => flat[k] ? flat[k].name : k).join(', ');
-  return `<li class="entry" ${tagVar(e.tags[0])}>
-    <div class="dates"><span>${fmtDate(e.start)}</span><span>${fmtDate(e.end)}</span><span class="dur">${fmtDuration(months(e))}</span></div>
-    <div><h3>${esc(e.title)}</h3>
-      ${orgs ? `<div class="orgs">${esc(orgs)}</div>` : ''}
-      <div class="tags">${e.tags.map(t => `<span class="tag" ${tagVar(t)}>${t}</span>`).join('')}</div>
-      ${e.descriptor ? `<p>${linkify(e.descriptor)}</p>` : ''}
-      ${e.details ? `<p class="details">${linkify(e.details)}</p>` : ''}</div></li>`;
-}
-
-function renderExpList(el) {
-  const box = el.querySelector('#exp-list');
-  box.classList.toggle('show-details', state.details);
-  const visible = experience.filter(e => e.tags.some(t => state.tags.has(t)));
-  if (!visible.length) { box.innerHTML = '<p class="empty">No entries match the current filters.</p>'; return; }
-
-  if (state.view === 'chrono') {
-    box.innerHTML = `<ul class="list">${sortEntries(visible).map(entryHTML).join('')}</ul>`;
+function durationMonths(start, end) {
+  const [sy, sm] = start.split("-").map(Number);
+  let ey, em;
+  if (end === "ongoing") {
+    const now = new Date();
+    ey = now.getFullYear();
+    em = now.getMonth() + 1;
   } else {
-    // each entry goes under its FIRST tag only
-    box.innerHTML = TAGS.map(t => {
-      const group = sortEntries(visible.filter(e => e.tags[0] === t));
-      return group.length ? `<h2 class="group-title" ${tagVar(t)}>${cap(t)}</h2><ul class="list">${group.map(entryHTML).join('')}</ul>` : '';
-    }).join('');
+    [ey, em] = end.split("-").map(Number);
   }
+  return Math.max(1, (ey - sy) * 12 + (em - sm));
 }
 
-/* ---------- Router ---------- */
-const PAGES = { about: renderAbout, experience: renderExperience, footprint: renderFootprint, entities: renderEntities };
-function route() {
-  const page = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : 'about';
-  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('active', a.dataset.page === page));
-  PAGES[page](document.getElementById('main'));
+function fmtDuration(m) {
+  if (m < 12) return `${m}mo`;
+  const y = Math.floor(m / 12), r = m % 12;
+  return r ? `${y}yr ${r}mo` : `${y}yr`;
 }
 
-/* ---------- Load data ---------- */
-async function load() {
-  const get = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+// Ongoing first, then completed; each by start date descending.
+function sortEntries(list) {
+  return [...list].sort((a, b) => {
+    const ao = a.end === "ongoing", bo = b.end === "ongoing";
+    if (ao !== bo) return ao ? -1 : 1;
+    return b.start.localeCompare(a.start);
+  });
+}
+
+/* ---------- Routing ---------- */
+function showPage() {
+  const page = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "about";
+  PAGES.forEach((p) => { $(`#page-${p}`).hidden = p !== page; });
+  document.querySelectorAll("nav a").forEach((a) => {
+    if (a.dataset.page === page) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+}
+
+/* ---------- About ---------- */
+function renderAbout() {
+  const paras = [
+    "I am currently a PhD student in the [[kcl-informatics]] at [[kcl]], funded by [[drive-health]].",
+    "I am supervised by [[tim-neate]], and co-supervised by [[seray-ibrahim]].",
+    "I previously graduated from [[imperial]] with a first class honours in [[design-engineering]] from the [[dyson-school]].",
+  ];
+  $("#about-body").innerHTML = paras.map((p) => `<p>${linkify(p)}</p>`).join("");
+}
+
+/* ---------- Experience ---------- */
+function orgNames(entry) {
+  return (entry.orgs || []).map((k) => (entities[k] ? entities[k].short || entities[k].name : k)).join(", ");
+}
+
+function entryHTML(entry, showChips) {
+  const first = entry.tags[0];
+  const end = entry.end === "ongoing" ? "ongoing" : fmtDate(entry.end);
+  const dur = fmtDuration(durationMonths(entry.start, entry.end));
+  const chips = showChips
+    ? `<div class="chips">${entry.tags.map((t) => `<span class="chip tag-${t}">${t}</span>`).join("")}</div>`
+    : "";
+  return `
+    <li class="entry tag-${first}">
+      <div class="dates">
+        <span>${fmtDate(entry.start)}</span>
+        <span>${end}</span>
+        <span class="dur">${dur}</span>
+      </div>
+      <div>
+        <h3>${esc(entry.title)}</h3>
+        <div class="org">${esc(orgNames(entry))}</div>
+        ${chips}
+        ${entry.descriptor ? `<p>${linkify(entry.descriptor)}</p>` : ""}
+        ${entry.details ? `<p class="details">${linkify(entry.details)}</p>` : ""}
+      </div>
+    </li>`;
+}
+
+function renderExperience() {
+  const visible = experience.filter((e) => e.tags.some((t) => state.tags.has(t)));
+  const out = $("#experience-list");
+
+  if (!visible.length) {
+    out.innerHTML = `<p class="empty">No entries match the current filters.</p>`;
+    return;
+  }
+
+  if (state.view === "chrono") {
+    out.innerHTML = `<ul class="items">${sortEntries(visible).map((e) => entryHTML(e, true)).join("")}</ul>`;
+    return;
+  }
+
+  // By type: each entry goes in its first tag's group only.
+  out.innerHTML = TAGS.map((tag) => {
+    const group = sortEntries(visible.filter((e) => e.tags[0] === tag));
+    if (!group.length) return "";
+    return `<section class="group tag-${tag}">
+      <h2>${cap(tag)}</h2>
+      <ul class="items">${group.map((e) => entryHTML(e, false)).join("")}</ul>
+    </section>`;
+  }).join("");
+}
+
+function renderTagButtons() {
+  $("#tag-buttons").innerHTML = TAGS.map(
+    (t) => `<button type="button" class="chip tag-${t}" data-tag="${t}" aria-pressed="${state.tags.has(t)}">${t}</button>`
+  ).join("");
+}
+
+function setupExperienceControls() {
+  renderTagButtons();
+
+  $("#tag-buttons").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-tag]");
+    if (!btn) return;
+    const t = btn.dataset.tag;
+    state.tags.has(t) ? state.tags.delete(t) : state.tags.add(t);
+    btn.setAttribute("aria-pressed", state.tags.has(t));
+    renderExperience();
+  });
+
+  $("#all-on").addEventListener("click", () => { state.tags = new Set(TAGS); renderTagButtons(); renderExperience(); });
+  $("#all-off").addEventListener("click", () => { state.tags = new Set(); renderTagButtons(); renderExperience(); });
+
+  document.querySelectorAll("[data-view]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      state.view = btn.dataset.view;
+      document.querySelectorAll("[data-view]").forEach((b) =>
+        b.setAttribute("aria-pressed", b === btn));
+      renderExperience();
+    })
+  );
+
+  // Detail toggle only flips a class: no re-render.
+  const toggle = $("#detail-toggle");
+  toggle.addEventListener("click", () => {
+    const on = toggle.getAttribute("aria-checked") !== "true";
+    toggle.setAttribute("aria-checked", on);
+    $("#page-experience").classList.toggle("show-details", on);
+  });
+}
+
+/* ---------- Digital footprint ---------- */
+function renderFootprint() {
+  const sorted = [...footprint].sort((a, b) => b.date.localeCompare(a.date));
+  $("#footprint-list").innerHTML = sorted.map((item) => `
+    <li class="entry">
+      <div class="dates"><span>${fmtDate(item.date)}</span></div>
+      <div>
+        <h3>${esc(item.title)}</h3>
+        ${item.descriptor ? `<p>${linkify(item.descriptor)}</p>` : ""}
+        ${item.links && item.links.length ? `<ul class="links">${item.links.map((l) =>
+          `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join("")}</ul>` : ""}
+      </div>
+    </li>`).join("");
+}
+
+/* ---------- Entities ---------- */
+function renderEntities() {
+  $("#entities-list").innerHTML = Object.entries(entityGroups).map(([category, items]) => `
+    <h2>${cap(category)}</h2>
+    <ul>${Object.values(items).map((e) => `
+      <li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a>${
+        e.about ? ` <span class="about">${esc(e.about)}</span>` : ""}</li>`).join("")}
+    </ul>`).join("");
+}
+
+/* ---------- Boot ---------- */
+async function load(file) {
+  const res = await fetch(file);
+  if (!res.ok) throw new Error(`${file}: ${res.status}`);
+  return res.json();
+}
+
+async function init() {
   try {
-    const [ent, exp, fp] = await Promise.all([get('entities.json'), get('experience.json'), get('digitalfootprint.json')]);
-    entities = ent; experience = exp.entries; footprint = fp;
-    CATEGORIES.forEach(([k]) => Object.assign(flat, entities[k] || {}));
-    route();
+    const [ent, exp, foot] = await Promise.all([load("entities.json"), load("experience.json"), load("digitalfootprint.json")]);
+    Object.entries(ent).forEach(([category, items]) => {
+      if (category.startsWith("_")) return; // skip _comment
+      entityGroups[category] = items;
+      Object.assign(entities, items);
+    });
+    experience = exp.entries;
+    footprint = foot;
   } catch (err) {
-    document.getElementById('main').innerHTML = `<p>Could not load data files (${esc(err.message)}). Serve the folder over http, e.g. <code>python3 -m http.server</code>; opening index.html directly will not work.</p>`;
+    document.querySelector("main").innerHTML = `<p class="empty">Could not load data files (${esc(err.message)}). If you opened this from disk, serve it with a local web server instead.</p>`;
+    return;
   }
+  renderAbout();
+  setupExperienceControls();
+  renderExperience();
+  renderFootprint();
+  renderEntities();
+  showPage();
 }
-window.addEventListener('hashchange', route);
-load();
+
+window.addEventListener("hashchange", showPage);
+init();
