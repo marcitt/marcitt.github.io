@@ -195,7 +195,7 @@ Body text (render `[[key]]` links as per Field formatting):
 
 ### Views
 
-Two views: "Chronological" and "By type" — use segmented control style (content-width, no gaps between segments).
+Two views: "Chronological" and "By type" — use segmented control style (content-width, no gaps between segments). Colours should be: background colour when not filled, and a 1px grey outline #BDBDB7 and when selected use #ECECEA
 
 ### Tags / filters
 
@@ -252,8 +252,10 @@ Format external links as: `fndhope.org ↗`
 ### Layout
 
 - The left edge of the first nav item must be flush with the left edge of the page content — no extra padding or margin offsetting either side.
-- Nav active item: flat grey fill with a thin darker grey 1px border to give a subtle inset look. No underline.
+- Nav active item: flat grey fill `#ECECEA` with a thin darker grey `#BDBDB7` 1px border to give a subtle inset look. No underline.
 - Keep everything flat: no drop shadows, inner shadows, gradients or 3D effects anywhere (nav, buttons, chips, toggles).
+
+The toggle should use the link colour when on - use a rectanglular design (and a show details note)
 
 ### Typography
 
@@ -267,7 +269,9 @@ Format external links as: `fndhope.org ↗`
 
 ### Colour
 
-Background: `#FDFDFC`
+```
+Background: #f9f9f9
+```
 
 Palette (for reference and tag colours):
 
@@ -305,7 +309,7 @@ links:      #4d75a2
 - Never before the first item in a group.
 - Never after the last item in a group.
 - Two separators must never be adjacent (nothing visible between them).
-- Solid lines separate list items. Dashed lines mark structural boundaries (under the nav, under the sticky detail toggle).
+- Solid lines separate list items. Dashed lines mark structural boundaries (under the nav).
 
 ### Style
 
@@ -328,6 +332,13 @@ What is saved:
 **First visit defaults** (no saved state): detail toggle off; default tags on (`education` `research` `teaching` `volunteering` `industry`); view chrono; About me page.
 
 Scroll position is restored after the first animation frame to avoid conflicting with the browser's own scroll restoration.
+
+## Accessibility
+
+Please prioritise accessibility - e.g. colours, screen-reader compatibility
+A large amount of the audience will likely have various disabilities e.g. Motor Disabilities, FND, and potentially Aphasia or RSI - so please help keep accessible.
+
+We also want the html and CSS to feel interpretable for developers.
 
 ## Output
 
