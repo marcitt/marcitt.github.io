@@ -157,8 +157,7 @@ In `details` fields, `\n` (a JSON newline character) renders as a paragraph brea
 Example:
 
 ```json
-"details": "I completed a range of modules: Computing 1 (**88%**), Data Science (**86%**).
- While here I also gained teaching experience."
+"details": "I completed a range of modules: Computing 1 (**88%**), Data Science (**86%**).\n While here I also gained teaching experience."
 ```
 
 ### Emoji
@@ -195,7 +194,7 @@ Body text (render `[[key]]` links as per Field formatting):
 
 ### Views
 
-Two views: "Chronological" and "By type" — use segmented control style (content-width, no gaps between segments). Colours should be: background colour when not filled, and a 1px grey outline #BDBDB7 and when selected use #ECECEA
+Two views: "Chronological" and "By type" — segmented control, content-width, no gaps between segments. Unselected: page background, 1px outline `#BDBDB7`. Selected: `#ECECEA` fill, 1px outline `#BDBDB7`. Flat; no radius.
 
 ### Tags / filters
 
@@ -209,16 +208,16 @@ Tags: `education` `research` `teaching` `volunteering` `industry` `enterprise` `
 - Include "All on" and "All off" controls, on the same line as the tag toggles.
 - In "By type" view, assign each entry to its **first** tag only (no duplicates).
 
-### Tags on entries
+### Tag chip visibility
 
-- **Chronological view:** every entry shows its tag chip(s), so entries can be told apart at a glance.
-- **By type view:** entries do **not** show tag chips. Instead, each group has a section heading carrying that tag's palette colour as a coloured accent.
+- **Chronological view:** every entry shows its tag chip(s).
+- **By type view:** entries do not show tag chips; each type group has a section heading with an accent bar (see **Section heading accent bar** in Visual design).
 
 ### Detail toggle
 
 - Sticky (follows scroll). Two states: off (default on first visit) / on.
 - When on, show `details` fields in addition to `descriptor`.
-- Details text has a left bar in the entry's first-tag colour.
+- Details text has a left bar in the entry's first-tag colour (see **Detail left bar** in Visual design).
 - Toggle in place — no re-render.
 - Subsequent visits restore the cached state (see **Session state**).
 
@@ -233,6 +232,17 @@ Tags: `education` `research` `teaching` `volunteering` `industry` `enterprise` `
 - Format: `Nmo` if under 12 months; `Nyr` or `Nyr Nmo` at 12+.
 - Shown inline in the date column.
 - Start date and end date are stacked (one above the other) to avoid overflow.
+
+### Entry layout
+
+Two-column layout per entry:
+
+| Column | Width | Content |
+| --- | --- | --- |
+| Date | ~120px, fixed | Start date, end date (stacked vertically), duration below both |
+| Content | Remaining width | Title, org subheading, descriptor, details (if toggled) |
+
+Date column text: muted grey, `system-ui`, small. Duration sits on a third line below the stacked dates.
 
 ### Organisation display
 
@@ -251,11 +261,42 @@ Format external links as: `fndhope.org ↗`
 
 ### Layout
 
-- The left edge of the first nav item must be flush with the left edge of the page content — no extra padding or margin offsetting either side.
+- The left edge of the first nav item's border box is flush with the left edge of the page content. The text inside each nav item is horizontally centred within the item (equal left and right padding). This applies to all nav items, including the first.
 - Nav active item: flat grey fill `#ECECEA` with a thin darker grey `#BDBDB7` 1px border to give a subtle inset look. No underline.
 - Keep everything flat: no drop shadows, inner shadows, gradients or 3D effects anywhere (nav, buttons, chips, toggles).
 
-The toggle should use the link colour when on - use a rectanglular design (and a show details note)
+The toggle should use the link colour when on — use a rectangular design (and a show details note).
+
+### Section heading accent bar
+
+A vertical bar to the left of each type-group section heading in By-type view.
+
+- Width: 4px. Height: matches the heading cap-height (~1em).
+- Colour: the first tag's palette colour for that group.
+- No border-radius. Flush left; heading text sits 10–12px to its right.
+- Not shown in Chronological view (sections there use a plain heading).
+
+### Detail toggle control
+
+A two-cell rectangular toggle followed by the label "Show details".
+
+- Overall shape: a single rectangle divided into two equal cells by a centre line; no border-radius, no shadow.
+- Left cell (on indicator): filled with the link colour (`#4d75a2`) when on; unfilled when off.
+- Right cell (off indicator): unfilled when on; filled with the link colour when off.
+- Border: 1px solid `#4d75a2` on the whole rectangle at all times.
+- Label "Show details" sits to the right of the rectangle, in body text.
+- The entire control (rectangle + label) is the click/tap target.
+- Sticky: fixed position, follows scroll.
+- Disabled under reduced motion: no transition animation.
+- Positioned at the far right of the content area
+
+### Tag chips
+
+- Straight edges, no border-radius, no border, no shadow.
+- Small size; body text colour (dark) on all states.
+- On state: filled with the tag's palette colour.
+- Off state: light grey fill (`#ECECEA`), muted grey text.
+- Hover: a small playful tilt (disabled under reduced motion).
 
 ### Typography
 
@@ -309,7 +350,7 @@ links:      #4d75a2
 - Never before the first item in a group.
 - Never after the last item in a group.
 - Two separators must never be adjacent (nothing visible between them).
-- Solid lines separate list items. Dashed lines mark structural boundaries (under the nav).
+- Solid lines separate list items. Dashed lines mark structural boundaries (below the nav only).
 
 ### Style
 
@@ -335,10 +376,10 @@ Scroll position is restored after the first animation frame to avoid conflicting
 
 ## Accessibility
 
-Please prioritise accessibility - e.g. colours, screen-reader compatibility
-A large amount of the audience will likely have various disabilities e.g. Motor Disabilities, FND, and potentially Aphasia or RSI - so please help keep accessible.
+Please prioritise accessibility — e.g. colours, screen-reader compatibility.
+A large amount of the audience will likely have various disabilities e.g. Motor Disabilities, FND, and potentially Aphasia or RSI — so please help keep accessible.
 
-We also want the html and CSS to feel interpretable for developers.
+We also want the HTML and CSS to feel interpretable for developers.
 
 ## Output
 
