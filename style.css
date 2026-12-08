@@ -44,6 +44,8 @@ button {
   --space-xl:  2rem;
 
   /* Layout */
+  --view-btn-height: 2rem;    /* "By type" / "Chronological" buttons */
+  --filter-chip-height: 1.75rem; /* filter chips (education, research, ...) */
   --content-max: 760px;
   --date-col-w:  120px;
 }
@@ -72,6 +74,11 @@ a {
 
 a:hover {
   opacity: 0.8;
+}
+
+/* Entity links inside text never wrap onto two lines */
+.entity-link {
+  white-space: nowrap;
 }
 
 /* Text-style buttons */
@@ -143,7 +150,7 @@ main.content-width {
 .nav-rule {
   border: none;
   border-top: 1px dashed var(--border);
-  margin-top: var(--space-sm);
+  margin-top: var(--space-md);
 }
 
 
@@ -159,7 +166,8 @@ main.content-width {
   left: 0;
   top: calc(100% + 4px);
   z-index: 100;
-  max-width: 180px;
+  width: max-content; /* size from the text, not from the link it belongs to */
+  max-width: 210px;
   background: var(--bg);
   border: 1px solid var(--border);
   padding: 0.3rem 0.5rem;
@@ -186,6 +194,12 @@ main.content-width {
 }
 
 /* Filter buttons are interactive tag chips */
+button.tag-chip {
+  height: var(--filter-chip-height);
+  display: inline-flex;
+  align-items: center;
+}
+
 button.tag-chip[aria-pressed="false"] {
   background: var(--fill-selected);
   color: var(--text-muted);
@@ -209,7 +223,8 @@ button.tag-chip[aria-pressed="false"] {
 
 .view-btn {
   font-size: 0.85rem;
-  padding: 0.3rem 0.8rem;
+  height: var(--view-btn-height);
+  padding: 0 0.8rem;
   border: 1px solid var(--border);
   color: var(--text);
   background: var(--bg);
@@ -318,6 +333,22 @@ button.tag-chip[aria-pressed="false"] {
   align-items: start;
 }
 
+/* The browser's own scroll adjustment is turned off: script.js keeps the
+   page in place when "Show details" is toggled */
+#experience-list {
+  overflow-anchor: none;
+}
+
+/* Leave room for the sticky "Show details" bar when scrolling to an entry */
+.entry-item {
+  scroll-margin-top: 4rem;
+}
+
+/* Brief highlight after following a link to an entry */
+.entry-item.highlight {
+  background: var(--fill-selected);
+}
+
 .entry-date {
   font-size: 0.8rem;
   color: var(--text-muted);
@@ -380,6 +411,35 @@ button.tag-chip[aria-pressed="false"] {
   display: block;
 }
 
+/* Space between items in the details */
+.entry-details > * + * {
+  margin-top: var(--space-sm);
+}
+
+/* Heading at the start of a row of pills */
+.pill-heading {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  align-self: center;
+  margin-right: var(--space-xs);
+}
+
+/* Small labels, e.g. modules and grades */
+.pill-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.pill {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  padding: 0.2rem 0.5rem;
+  background: var(--fill-selected);
+}
+
 
 /* --- Components: Section headings --- */
 
@@ -434,7 +494,7 @@ button.tag-chip[aria-pressed="false"] {
 }
 
 #about-body p {
-  font-size: 0.85rem;
+  font-size: 1rem; /* standard body text size (16px) */
   margin-bottom: var(--space-md);
 }
 

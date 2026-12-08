@@ -12,13 +12,13 @@
 
 // Experience tags, in the order they are displayed, with their colours
 const TAGS = [
-  { name: 'education',    color: '#e99b95' },
-  { name: 'research',     color: '#F1A081' },
-  { name: 'teaching',     color: '#F6C788' },
-  { name: 'volunteering', color: '#B0D8A8' },
-  { name: 'industry',     color: '#A1D0C2' },
-  { name: 'enterprise',   color: '#C1DCEA' },
-  { name: 'coursework',   color: '#9EC2DF' },
+  { name: 'education',    color: '#C1DCEA' }, // light blue
+  { name: 'research',     color: '#B0D8A8' }, // green
+  { name: 'teaching',     color: '#A1D0C2' }, // teal
+  { name: 'volunteering', color: '#F6C788' }, // yellow
+  { name: 'industry',     color: '#F1A081' }, // orange
+  { name: 'enterprise',   color: '#9EC2DF' }, // dark blue
+  { name: 'coursework',   color: '#e99b95' }, // red
 ];
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -128,26 +128,43 @@ function findEntity(key) {
 function renderText(text) {
   const safeText = escapeHtml(text);
 
-  return safeText.replace(/\[\[([^\]]+)\]\]/g, (match, key) => {
+  return safeText.replace(/\[\[([^\]]+)\]\]/g, (match, reference) => {
+    // [[key]] or [[key|custom link text]]
+    const [key, customText] = reference.split('|');
+
+    // A link to an experience entry (switches tab when clicked)
+    const entry = experience.entries.find(e => e.id === key);
+    if (entry) {
+      return `<a class="entry-link" href="#entry-${entry.id}" data-entry="${entry.id}">${customText || escapeHtml(entry.title)}</a>`;
+    }
+
     const entity = findEntity(key);
     if (!entity) return match; // unknown key: leave the text as it is
 
-    const linkText = escapeHtml(entity.short || entity.name);
+    // Full name by default; [[key|short]] uses the short form; any other
+    // text after | is used as the link text
+    let linkText = escapeHtml(entity.name);
+    if (customText === 'short') {
+      linkText = escapeHtml(entity.short || entity.name);
+    } else if (customText) {
+      linkText = customText;
+    }
 
     // No description: a plain link
     if (!entity.about) {
-      return `<a href="${entity.url}" target="_blank" rel="noopener">${linkText}</a>`;
+      return `<a class="entity-link" href="${entity.url}" target="_blank" rel="noopener">${linkText}</a>`;
     }
 
     // With a description: a link plus a tooltip that shows on hover
     tooltipCount++;
     const tooltipId = 'tooltip-' + tooltipCount;
     const about = escapeHtml(entity.about);
-    return `
-      <span class="tooltip-host">
-        <a href="${entity.url}" target="_blank" rel="noopener" aria-describedby="${tooltipId}">${linkText}</a>
-        <span class="tooltip" id="${tooltipId}" role="tooltip">${about}</span>
-      </span>`;
+    // No spaces or line breaks between the tags: they would show up as
+    // extra spaces next to the link in the text
+    return `<span class="tooltip-host">` +
+      `<a class="entity-link" href="${entity.url}" target="_blank" rel="noopener" aria-describedby="${tooltipId}">${linkText}</a>` +
+      `<span class="tooltip" id="${tooltipId}" role="tooltip">${about}</span>` +
+      `</span>`;
   });
 }
 
@@ -167,9 +184,12 @@ function renderAbout() {
 
 // HTML for one experience entry
 function renderEntry(entry, showTagChips) {
-  // Organisations, e.g. "King's College London, DRIVE-Health"
+  // Line under the title: the entry's "course" if it has one (coursework),
+  // otherwise its organisations, e.g. "King's College London, DRIVE-Health"
   let orgsHtml = '';
-  if (entry.orgs) {
+  if (entry.course) {
+    orgsHtml = `<div class="entry-orgs">${escapeHtml(entry.course)}</div>`;
+  } else if (entry.orgs) {
     const names = entry.orgs.map(key => {
       const entity = findEntity(key);
       return entity ? (entity.short || entity.name) : key;
@@ -195,8 +215,22 @@ function renderEntry(entry, showTagChips) {
   let detailsHtml = '';
   if (entry.details) {
     let paragraphs = '';
-    for (const line of entry.details.split('\n')) {
-      paragraphs += `<p>${renderText(line.trim())}</p>`;
+    // entry.details is a list. Text becomes a paragraph;
+    // an object with "pills" (and an optional "heading") becomes a row of pills.
+    for (const item of entry.details) {
+      if (item.pills) {
+        // The heading is the first item in the row, so it sits inline before the pills
+        let pills = '';
+        if (item.heading) {
+          pills += `<li class="pill-heading">${escapeHtml(item.heading)}</li>`;
+        }
+        for (const pill of item.pills) {
+          pills += `<li class="pill">${renderText(pill)}</li>`;
+        }
+        paragraphs += `<ul class="pill-list">${pills}</ul>`;
+      } else {
+        paragraphs += `<p>${renderText(item)}</p>`;
+      }
     }
     const visibleClass = state.showDetails ? ' visible' : '';
     const barColor = getTagColor(entry.tags[0]);
@@ -206,7 +240,7 @@ function renderEntry(entry, showTagChips) {
   const endText = entry.end === 'ongoing' ? 'ongoing' : formatMonth(entry.end);
 
   return `
-    <div class="entry-item">
+    <div class="entry-item" id="entry-${entry.id}">
       <div class="entry-date">
         <span class="entry-date-start">${formatMonth(entry.start)}</span>
         <span class="entry-date-end">${endText}</span>
@@ -373,9 +407,42 @@ function showPage(page) {
 }
 
 
+/* ---------- Links to experience entries ---------- */
+
+// Open the experience tab and scroll to one entry, e.g. from a [[entry-id]] link
+function goToEntry(id) {
+  const entry = experience.entries.find(e => e.id === id);
+
+  // If the entry's tags are all filtered out, switch its first tag on so it shows
+  if (!entry.tags.some(tag => state.tags.includes(tag))) {
+    state.tags.push(entry.tags[0]);
+  }
+
+  state.page = 'experience';
+  saveState();
+  showPage('experience');
+
+  const element = document.getElementById('entry-' + id);
+  element.scrollIntoView();
+
+  // Briefly highlight the entry so it's easy to spot
+  element.classList.add('highlight');
+  setTimeout(() => element.classList.remove('highlight'), 2000);
+}
+
+
 /* ---------- Button clicks ---------- */
 
 function setUpButtons() {
+  // Links to experience entries (written as [[entry-id]] in the text)
+  document.addEventListener('click', event => {
+    const link = event.target.closest('[data-entry]');
+    if (link) {
+      event.preventDefault();
+      goToEntry(link.dataset.entry);
+    }
+  });
+
   // Nav: switch page
   for (const button of document.querySelectorAll('.nav-item')) {
     button.addEventListener('click', () => {
@@ -426,9 +493,20 @@ function setUpButtons() {
   // "Show details": just show/hide, no need to re-render the list
   const detailToggle = document.getElementById('detail-toggle');
   detailToggle.addEventListener('change', () => {
+    // Pick the first entry on screen (below the sticky bar) to keep in place
+    const barBottom = document.getElementById('detail-toggle-bar').getBoundingClientRect().bottom;
+    const anchor = [...document.querySelectorAll('.entry-item')]
+      .find(entry => entry.getBoundingClientRect().bottom > barBottom);
+    const topBefore = anchor ? anchor.getBoundingClientRect().top : 0;
+
     state.showDetails = detailToggle.checked;
     for (const details of document.querySelectorAll('.entry-details')) {
       details.classList.toggle('visible', state.showDetails);
+    }
+
+    // Scroll by however far that entry moved, so it stays where it was
+    if (anchor) {
+      window.scrollBy(0, anchor.getBoundingClientRect().top - topBefore);
     }
     saveState();
   });
@@ -465,6 +543,9 @@ async function boot() {
     }
     throw error;
   }
+
+  // Entries marked "hidden": true in experience.json are left out of the site
+  experience.entries = experience.entries.filter(entry => !entry.hidden);
 
   showPage(state.page);
   window.scrollTo(0, state.scroll);
