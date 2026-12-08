@@ -271,7 +271,7 @@ function updateExperienceButtons() {
     button.style.background = isOn ? getTagColor(button.dataset.tag) : '';
   }
 
-  document.getElementById('detail-toggle').setAttribute('aria-pressed', state.showDetails);
+  document.getElementById('detail-toggle').checked = state.showDetails;
 }
 
 // Run after any change to the experience controls
@@ -424,9 +424,9 @@ function setUpButtons() {
   });
 
   // "Show details": just show/hide, no need to re-render the list
-  document.getElementById('detail-toggle').addEventListener('click', () => {
-    state.showDetails = !state.showDetails;
-    updateExperienceButtons();
+  const detailToggle = document.getElementById('detail-toggle');
+  detailToggle.addEventListener('change', () => {
+    state.showDetails = detailToggle.checked;
     for (const details of document.querySelectorAll('.entry-details')) {
       details.classList.toggle('visible', state.showDetails);
     }

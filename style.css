@@ -194,7 +194,8 @@ button.tag-chip[aria-pressed="false"] {
 /* Tilt on hover for filter buttons (disabled under reduced motion) */
 @media (prefers-reduced-motion: no-preference) {
   button.tag-chip:hover {
-    transform: rotate(-2deg);
+    rotate: -4deg;
+    transition: none;
   }
 }
 
@@ -266,33 +267,38 @@ button.tag-chip[aria-pressed="false"] {
   gap: 0.5rem;
   font-size: 0.85rem;
   color: var(--text);
-  user-select: none;
+  cursor: pointer;
 }
 
-/* Two-cell rectangle track */
-.toggle-track {
-  display: flex;
-  width: 2rem;
-  height: 1rem;
-  border: 1px solid var(--link);
-  flex-shrink: 0;
+/* The checkbox, drawn as a slider: grey track with a white knob */
+.detail-toggle input {
+  appearance: none;
+  position: relative;
+  width: 2.2rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  background: var(--border);
+  cursor: pointer;
 }
 
-.toggle-cell {
-  flex: 1;
+.detail-toggle input::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(1.2rem - 4px);
+  height: calc(1.2rem - 4px);
+  border-radius: 50%;
+  background: var(--bg);
 }
 
-/* Centre divider line */
-.toggle-cell:first-child {
-  border-right: 1px solid var(--link);
-}
-
-.detail-toggle[aria-pressed="false"] .toggle-track {
-  background: var(--fill-selected);
-}
-
-.detail-toggle[aria-pressed="true"] .toggle-track {
+/* On: blue track, knob on the right */
+.detail-toggle input:checked {
   background: var(--link);
+}
+
+.detail-toggle input:checked::before {
+  left: calc(100% - 1.2rem + 2px);
 }
 
 
