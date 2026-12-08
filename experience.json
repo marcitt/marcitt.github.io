@@ -1,131 +1,326 @@
 {
   "_comment": "Experience entries. Tags: education | research | teaching | volunteering | industry | enterprise | coursework. Dates: YYYY-MM or 'ongoing'. Use [[entity-key]] in descriptor/details to link to entities.json.",
-
   "entries": [
-
     {
       "id": "kcl-phd",
       "title": "Computer Science (MPhil/PhD)",
-      "tags": ["education"],
-      "orgs": ["kcl", "drive-health"],
+      "tags": [
+        "education"
+      ],
+      "orgs": [
+        "kcl",
+        "drive-health"
+      ],
       "start": "2026-10",
       "end": "ongoing",
-      "descriptor": "hey"
+      "descriptor": "I am completing my PhD in Computer Science at [[kcl]]."
     },
-
     {
       "id": "imperial-meng",
       "title": "Design Engineering (MEng)",
-      "tags": ["education"],
-      "orgs": ["imperial", "dyson-school"],
+      "tags": [
+        "education"
+      ],
+      "orgs": [
+        "imperial",
+        "dyson-school"
+      ],
       "start": "2021-10",
       "end": "2026-10",
       "descriptor": "Four-year integrated master's at the [[dyson-school]], [[imperial]]. Graduated with First Class Honours.",
-      "details": "Design Engineering is an interdisciplinary degree. I completed a range of relevant modules: Computing 1: Introduction to Scientific Computing (88%, A*), Data Science (86%, A*), Robotics 1 (82%, A+), Engineering Mathematics (79%, A+), Computing 2: Applications (79%, A+), Sensing and Internet of Things (75%, A), Machine Learning (73%, A-), Design of Visual Systems / Computer Vision (70%, B+), Robotics 2: Applied Robotics (69%, B+).\n While here I took part in a range of activities including gaining experience in undergraduate teaching and research. \n I took medical leave 🏥 during my final year due to personal health challenges, which is why I completed the programme in 5 years instead of the standard 4."
+      "details": [
+        "Design Engineering is an interdisiplinary project-based degree. I completed my degree in five years instead of the standard five, as I took medical leave during my final year due to health challenges.",
+        {
+          "heading": "Relevant Modules:",
+          "pills": [
+            "Computing 1: Introduction to Scientific Computing (88%, A*)",
+            "Data Science (86%, A*)",
+            "Robotics 1 (82%, A+)",
+            "Engineering Mathematics (79%, A+)",
+            "Computing 2: Applications (79%, A+)",
+            "Sensing and Internet of Things (75%, A)",
+            "Machine Learning (73%, A-)",
+            "Design of Visual Systems / Computer Vision (70%, B+)",
+            "Robotics 2: Applied Robotics (69%, B+)"
+          ]
+        }
+      ]
     },
-
     {
-      "id": "masters-project",
-      "title": "Master's Project",
-      "tags": ["coursework"],
-      "orgs": ["imperial", "dyson-school"],
+      "id": "speech-access-figma-plugin",
+      "title": "Speech Access for Digital Design",
+      "tags": [
+        "coursework"
+      ],
+      "orgs": [
+        "imperial", "dyson-school"
+      ],
       "start": "2025-10",
       "end": "2026-06",
-      "descriptor": "Final-year research project."
+      "details": [
+        "Built a Figma plugin that supported spatial interactions via voice using DeepGram API and a lightweight LLM layer.",
+        {
+          "heading": "Skills:",
+          "pills": ["Assistive Technology", "Accessibility", "Speech Recognition", "Fullstack"]
+        }
+      ]
     },
-
+        {
+      "id": "music-recommendations",
+      "title": "Contextual-Aware Music Recommendations",
+      "tags": [
+        "coursework"
+      ],
+      "orgs": [
+        "imperial", "dyson-school"
+      ],
+      "start": "2024-10",
+      "end": "2024-12",
+      "details": [
+        "Built a music recommendation system informed by ==cognitive psychology== on attention. Integrated YOLOv8 for real-time detection of user attention states, combined with Spotify API and NoSQL pipelines to collect and manage contextual behavioural data. Applied Random Forests and feature importance analysis on 1000+ time-series datapoints to identify key drivers of user focus.",
+        {
+          "heading": "Skills:",
+          "pills": ["Computer Vision", "Systems Design"]
+        }
+      ]
+    },
+            {
+      "id": "ciuk-cluster-challenge-2025",
+      "title": "CIUK Cluster Challenge 2025",
+      "tags": [
+        "coursework"
+      ],
+      "orgs": [
+        "epcc"
+      ],
+      "start": "2025-10",
+      "end": "2025-12",
+      "details": [
+        "Competing in a national challenge hosted by [[epcc]], applying High-Performance Computing (HPC) to solve data-driven problems using ARCHER2.",
+        {
+          "heading": "Skills:",
+          "pills": ["HPC"]
+        }
+      ]
+    },
+                {
+      "id": "eye-disease-classifier",
+      "title": "Clinical Eye Disease Classifier",
+      "tags": [
+        "coursework"
+      ],
+      "orgs": [
+        "ibm-z-datathon"
+      ],
+      "start": "2023-04",
+      "end": "2023-06",
+      "descriptor": "Team project for the [[ibm-z-datathon]] (Tech for Good).",
+      "details": [
+        "Built an eye disease image classifier using PyTorch (Torchvision), OpenCV and Pandas for multi-class recognition, deployed in Gradio.",
+        {
+          "heading": "Tools:",
+          "pills": ["PyTorch", "OpenCV", "Pandas", "Gradio"]
+        }
+      ]
+    },
     {
       "id": "deepmind-research-ready",
-      "title": "Machine Learning Research Internship",
-      "tags": ["research"],
-      "orgs": ["birmingham"],
+      "title": "Google DeepMind Research Ready Programme",
+      "tags": [
+        "research"
+      ],
+      "orgs": [
+        "birmingham", "google-deepmind"
+      ],
       "start": "2026-06",
       "end": "2026-08",
-      "descriptor": "Machine learning research internship at the [[vr-lab]], [[birmingham]], led by [[di-luca]], through the [[deepmind-rr]] and [[bsure]]."
+      "descriptor": "I completed the [[deepmind-rr]] as a part of the [[bsure]].",
+      "details": [
+        "My research project focuses on audiovisual processing for augmented reality applications. My project was hosted at the [[vr-lab]] in the [[birmingham]] and supervised through [[di-luca]].",
+            {
+          "heading": "Skills:",
+          "pills": [
+            "Morphological Image Processing",
+            "Segmentation",
+            "HPC"
+          ]
+        }
+      
+      
+      ]
     },
-
     {
+      "id": "cryptography-placement",
+      "title": "Cryptography Research Placement",
+      "tags": [
+        "research"
+      ],
+      "orgs": [
+        "imse",
+        "dyson-school"
+      ],
+      "start": "2024-04",
+      "end": "2024-08",
+      "descriptor": "Worked in a small lab exploring the applications of chemical flow processes in cryptography.",
+      "details": [
+        "Developed pipelines to batch-process and analyse image-based experimental data",
+        "Built mechatronic lab equipment to automate experiments",
+        {
+          "heading": "Skills:",
+          "pills": [
+            "Computer Vision",
+            "Data Analysis",
+            "Arduino"
+          ]
+        }
+      ]
+    },
+        {
       "id": "urop",
       "title": "Undergraduate Research Opportunities Programme",
-      "tags": ["research"],
-      "orgs": ["imperial"],
+      "tags": [
+        "research"
+      ],
+      "orgs": [
+        "imperial", "dyson-school"
+      ],
       "start": "2023-07",
       "end": "2023-09",
-      "descriptor": "Completed the [[urop-programme]] at [[imperial]]."
+      "descriptor": "Completed the [[urop-programme]] at [[imperial]].",
+      "details": [
+        "My research project explored computational evolution (8 week project).",
+        {
+          "heading": "Skills:",
+          "pills": [
+            "Rust Programming Language",
+            "Web Assembly Code",
+            "Mathematical Models"
+          ]
+        }
+      ]
     },
-
     {
       "id": "q-bot-internship",
-      "title": "Research Software Engineering Internship",
-      "tags": ["industry"],
-      "orgs": ["q-bot"],
+      "title": "Software Engineering Internship",
+      "tags": [
+        "industry"
+      ],
+      "orgs": [
+        "q-bot"
+      ],
       "start": "2024-08",
       "end": "2024-09",
-      "descriptor": "Research software engineering internship at [[q-bot]] on the UK Government's open-source [[hem]]."
+      "descriptor": "Led early-stage integration of UK Government's open-source [[hem]] into [[q-bot]] ahead of policy-driven industry changes.",
+      "details": [
+        "Designed Python-based interfaces and data classes to connect the [[hem]] with internal data infrastructure.",
+        {
+          "heading": "Skills",
+          "pills": ["Command Line Interfaces", "Building Physics", "Policy"]
+        }
+      ]
     },
-
+    
     {
       "id": "ug-ta",
       "title": "Undergraduate Teaching Assistant",
-      "tags": ["teaching"],
-      "orgs": ["imperial", "dyson-school"],
+      "tags": [
+        "teaching"
+      ],
+      "orgs": [
+        "imperial",
+        "dyson-school"
+      ],
       "start": "2022-10",
       "end": "2026-10",
       "descriptor": "Teaching assistant at the [[dyson-school]], [[imperial]].",
-      "details": "I supported the teaching of various modules including: Mathematics (2021/22), Introduction to Scientific Computing (2021/22); Data Science (2024/25; 2025/26); Computing Applications (2022/23; 2024/25; 2025/26)."
+      "details": [
+        {
+          "heading": "Modules:",
+          "pills": ["Computing Applications (2022/23; 2024/25; 2025/26)", "Data Science (2024/25; 2025/26)", "Mathematics (2021/22)", "Introduction to Scientific Computing (2021/22)" ]
+        }
+      ]
     },
-
     {
       "id": "student-ambassador",
       "title": "Student Ambassador",
-      "tags": ["teaching"],
-      "orgs": ["imperial"],
+      "tags": [
+        "teaching"
+      ],
+      "orgs": [
+        "imperial"
+      ],
       "start": "2022-11",
       "end": "2026-11",
       "descriptor": "Supported access to education for students from under-represented backgrounds as a [[student-ambassador]] for [[imperial]].",
-      "details": "I supported a range of actvities including leading campus tours; outreach workshops for prospective students (e.g. encouraging women in maths and STEM); school visits; STEM workshops covering practical maths and physics activities; makerspace sessions (3D printing, CAD); open days; mock interviews; higher education fairs."
+      "details": [
+        {
+          "heading": "Activities:",
+          "pills": ["Practical Science Workshops", "Campus Tours", "School Visits", "Open Days", "Mock Interviews", "Higher Education Fairs", "Women in STEM events", "3D Printing Workshops", "CAD Workshops"]
+        }
+      ]
     },
-
     {
       "id": "fnd-hope-volunteer",
       "title": "Research Collective Volunteer",
-      "tags": ["volunteering"],
-      "orgs": ["fnd-hope"],
+      "tags": [
+        "volunteering"
+      ],
+      "orgs": [
+        "fnd-hope"
+      ],
       "start": "2026-08",
       "end": "ongoing",
       "descriptor": "Volunteer with the [[fnd-hope]] Research Collective.",
-      "details": "I contribute to research to help improve information access for people with Functional Neurological Disorder and reduce inequity"
+      "details": [
+        "I contribute to research to improve support for people living with Functional Neurological Disorder."
+      ]
     },
-
     {
       "id": "cto",
       "title": "Chief Technical Officer & Research Lead",
-      "tags": ["enterprise"],
-      "orgs": ["conclude"],
+      "tags": [
+        "enterprise"
+      ],
+      "orgs": [
+        "conclude"
+      ],
       "start": "2024-10",
       "end": "ongoing",
-      "descriptor": "CTO and Research Lead at [[conclude]], a platform that helps families manage legal, financial and bureaucratic tasks after a death, with empathy."
-    },
+      "descriptor": "CTO and Research Lead at [[conclude]], a platform that helps families manage the legal, financial and bureaucratic tasks that follow a death.",
+      "details": [
+        {"heading": "Skills:", 
+        "pills": ["Web Development", "Agentic AI"]
+        }
 
+      ]
+    },
     {
       "id": "we-innovate-accelerator",
       "title": "WE Innovate Accelerator",
-      "tags": ["enterprise"],
-      "orgs": ["conclude", "imperial-enterprise-lab"],
+      "tags": [
+        "enterprise"
+      ],
+      "orgs": [
+        "conclude",
+        "imperial-enterprise-lab"
+      ],
       "start": "2025-01",
       "end": "2025-06",
-      "descriptor": "[[conclude]] accepted onto the [[we-innovate]] accelerator at [[imperial-enterprise-lab]]."
+      "descriptor": "[[conclude]] competed in the [[we-innovate]] accelerator at the [[imperial-enterprise-lab]]."
     },
-
     {
       "id": "vcc",
       "title": "Venture Catalyst Challenge",
-      "tags": ["enterprise"],
-      "orgs": ["conclude", "imperial-enterprise-lab"],
+      "tags": [
+        "enterprise"
+      ],
+      "orgs": [
+        "conclude",
+        "imperial-enterprise-lab"
+      ],
       "start": "2025-08",
       "end": "2025-11",
-      "descriptor": "[[conclude]] competed in the [[vcc-programme]] at [[imperial-enterprise-lab]]."
+      "descriptor": "[[conclude]] competed in the [[vcc-programme]] at the [[imperial-enterprise-lab]]."
     }
-
   ]
 }
