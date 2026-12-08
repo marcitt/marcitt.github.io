@@ -29,20 +29,26 @@ Only the About me page has a page heading. All other pages rely on the nav label
 
 ---
 
+## Last updated date
+
+A "Last updated" date is displayed in the footer of every page. It is set manually in a `meta` object at the top of one of the data files (TBD — author's preference) or as a standalone field in `about.json`. Format: `2 Dec 2026` (day month year, no leading zero, no comma). Label: `Last updated`.
+
+The footer sits below the page content, separated by a dashed line, in small muted text.
+
+---
+
 ## Data schemas
 
 ### `about.json`
 
-A JSON object with a single `paragraphs` array. Each element is a string rendered as a paragraph. Supports `[[key]]` links and `markdownLite` inline formatting.
+A JSON object with a `paragraphs` array and an optional `meta` object.
 
 **Fields**
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `paragraphs` | string[] | yes | Each string is rendered as a separate `<p>` on the About me page |
-
-**Current content** (`about.json`):
-
+| `meta.lastUpdated` | string | no | `YYYY-MM-DD` — rendered in the footer as `D Mon YYYY` (e.g. `2 Dec 2026`) |
 
 To update the About me page, edit `about.json` directly. All `[[key]]` references must exist in `entities.json`.
 
@@ -56,7 +62,7 @@ Top-level keys beginning with `_` (e.g. `_comment`) are ignored by the renderer.
 
 **Category keys** are plural (e.g. `institutions`, `organisations`). The renderer reads whatever keys are present in the file and displays them under a human-readable heading; a `CATEGORY_LABELS` map in the renderer converts known plural keys to display names. To add a new category, add its plural key to the file and a matching entry to `CATEGORY_LABELS` in `script.js`.
 
-No separator lines between entity items or between entities sections. The spacing between items provides sufficient visual separation.
+No separator lines between entity items or between entity sections. The spacing between items provides sufficient visual separation.
 
 **Entity record fields**
 
@@ -65,7 +71,7 @@ No separator lines between entity items or between entities sections. The spacin
 | `name` | string | yes | Full display name |
 | `url` | string | yes | URL the entity links to |
 | `short` | string | no | Abbreviated name; used as link anchor text when present |
-| `about` | string | no | One-line description shown below the entity name on the Entities page |
+| `about` | string | no | One-line description; shown on the Entities page and as a tooltip on hover |
 
 Example:
 
@@ -164,6 +170,7 @@ In any supported field, `[[key]]` renders as a hyperlink. The key must exist in 
 - Anchor text: `short` if present, else `name`
 - Opens in a new tab
 - Always underlined
+- If the entity has an `about` field, it is shown as a native tooltip (`title` attribute) on the link
 
 For a `[[key]]` link to render, the key must be present in `entities.json`. If a key is missing, add it there first — no renderer changes needed.
 
@@ -260,7 +267,7 @@ Controls (view switcher, tag filters, detail toggle) must not cause the main con
 
 ### Entry layout
 
-Two-column layout per entry:
+Two-column layout per entry (desktop):
 
 | Column | Width | Content |
 | --- | --- | --- |
@@ -268,6 +275,16 @@ Two-column layout per entry:
 | Content | Remaining width | Title, org subheading, tag chips (chrono only), descriptor, details (if toggled) |
 
 Date column text: muted grey, `system-ui`, small. Duration sits on a third line below the stacked dates.
+
+### Mobile layout (≤ 540px)
+
+On narrow viewports the two-column entry layout collapses to a single column:
+
+- Date information moves **above** the content block, not beside it.
+- Start date, end date and duration are displayed inline on one line, separated by · dots: `Oct 2021 · Oct 2026 · 5yr`.
+- All other entry content (title, org, chips, descriptor, details) follows below in full width.
+- The view switcher and filter row wrap naturally; no horizontal scrolling.
+- Tag chips wrap onto multiple lines as needed.
 
 ### Organisation display
 
@@ -283,6 +300,8 @@ Note: "Other places I pop up outside this website."
 Entries are sorted by date descending, using the `date` field. The `id` field is not used for sorting or display.
 
 Dates are displayed as `Mon YYYY` (e.g. `Oct 2026`), converted from the `YYYY-MM` stored value.
+
+Links are displayed as a vertical list (one per line), not horizontal.
 
 Format external links as: `fndhope.org ↗`
 
@@ -304,6 +323,33 @@ The `about` text sits **below** the name line, not beside it. It is not right-al
 
 Section headings on the Entities page have **no accent bar** and **no left indent** — they align flush with the left edge of the content area, the same as entity names below them.
 
+No separator lines between entity items or between entity sections.
+
+### Entity hover tooltip
+
+When hovering over (or focusing) any entity link — on the Entities page or inline `[[key]]` links anywhere on the site — if the entity has an `about` field, a custom tooltip is shown.
+
+- **Trigger:** hover or keyboard focus. Dismissed on mouse-out or blur.
+- **Position:** below the link by default; flips above if the tooltip would overflow the bottom of the viewport.
+- **Shape:** max-width `180px` so text wraps to 2–3 lines, giving a roughly square feel rather than a long horizontal strip.
+- **Style:** page background (`#f9f9f9`), 1px solid border (`#BDBDB7`), flat (no shadow, no border-radius). Text in the `entity about` size and colour (small, muted). Consistent with the site's flat aesthetic.
+- **Accessibility:** the tooltip element has `role="tooltip"` and is linked to the anchor via `aria-describedby`. It is not shown to screen readers as a tooltip if the `about` text is already visible on the page (i.e. on the Entities page itself — only apply `aria-describedby` for inline `[[key]]` links elsewhere).
+- No animation.
+
+---
+
+## Error / offline state
+
+If any data file fails to load (network error, 404, or JSON parse failure), the renderer displays a styled error state in place of the page content. The error state must:
+
+- Replace only the main content area, not the nav or header.
+- Display a short, friendly message: "Couldn't load the page content. Check your connection and refresh to try again."
+- Include a **Refresh** button that calls `window.location.reload()`.
+- Use the site's existing typography and colour palette — no red text or browser-default styling.
+- Be accessible: the message is in a `role="alert"` region so screen readers announce it.
+
+If only some files fail, the error state is still shown for the whole page (partial data is not rendered).
+
 ---
 
 ## Visual design
@@ -312,8 +358,14 @@ Section headings on the Entities page have **no accent bar** and **no left inden
 
 - Nav: each item has equal left and right padding. The left edge of the first nav item's **border box** is flush with the left edge of the page content — achieved by aligning the nav with the content area, not by zeroing the first item's left padding.
 - Nav active item: flat grey fill `#ECECEA` with a thin darker grey `#BDBDB7` 1px border to give a subtle inset look. No underline.
-- Nav hover (inactive items): No change to background colour and No change to text colour. No link colour on hover anywhere in the nav or view-control buttons.
+- Nav hover (inactive items): no change to background colour and no change to text colour. No link colour on hover anywhere in the nav or view-control buttons.
 - Keep everything flat: no drop shadows, inner shadows, gradients or 3D effects anywhere (nav, buttons, chips, toggles).
+
+### Footer
+
+- Sits below all page content
+- Contains the "Last updated" date in small muted text.
+- No other content.
 
 ### Section heading accent bar
 
@@ -331,7 +383,7 @@ A two-cell rectangular toggle followed by the label "Show details".
 
 - Sits below the filter row; sticky to the top of the viewport on scroll.
 - Overall shape: a single rectangle divided into two equal cells by a centre line; no border-radius, no shadow.
-- When the switch is on it should be the link colour `#4d75a2` otherwise it should be a light grey `#ECECEA`
+- When the switch is on, the rectangle is filled with the link colour `#4d75a2`; when off, it is filled with light grey `#ECECEA`.
 - Border: 1px solid `#4d75a2` on the whole rectangle at all times.
 - Label "Show details" sits to the right of the rectangle, in body text.
 - The entire control (rectangle + label) is the click/tap target.
@@ -362,6 +414,7 @@ A two-cell rectangular toggle followed by the label "Show details".
 | Entity `about` text | system-ui | `0.8rem` | 400 | — |
 | Entity name (linked) | system-ui | `0.9rem` | 400 | — |
 | Entity `short` label | Lora | `0.82rem` | 400 | italic |
+| Footer | system-ui | `0.8rem` | 400 | — |
 
 Line height: `1.6` for body text; `1.3` for headings.
 
@@ -401,8 +454,9 @@ links:      #4d75a2
 - A separator sits **between** adjacent items only.
 - Never before the first item in a group.
 - Never after the last item in a group.
-- Two separators must never be adjacent (nothing visible between them)
+- Two separators must never be adjacent (nothing visible between them).
 - Solid lines separate list items. A dashed line is ONLY used below the nav.
+- No separator lines on the Entities page (between items or sections).
 
 ### Style
 
@@ -436,7 +490,22 @@ All UI state is persisted in `sessionStorage` under a single key (`marci-state`)
 Please prioritise accessibility — e.g. colours, screen-reader compatibility.
 A large amount of the audience will likely have various disabilities e.g. Motor Disabilities, FND, and potentially Aphasia or RSI — so please help keep accessible.
 
-We also want the HTML and CSS to feel accessible and interpretable for developers - especially since many people with accessibility needs may depend on accessible code.
+We also want the HTML and CSS to feel accessible and interpretable for developers — especially since many people with accessibility needs may depend on accessible code.
+
+### Code readability and editability
+
+This is a first-class requirement, not an afterthought. The site may be inspected by a developers who may have accessibility needs, so the code must be as easy to read, navigate and edit as possible — minimising the effort needed to make a change.
+
+**Principles:**
+
+- **One thing per place.** Each concern lives in one file and one place within that file. Colours in CSS variables. Layout in CSS. Behaviour in JS. No inline styles except where dynamically set by JS (e.g. tag colours). No logic in HTML.
+- **Named, not magic.** Every colour, size and z-index is a named CSS custom property (`--tag-education`, `--border`, etc.), not a raw value scattered across the file. A designer should be able to retheme the site by editing the `:root` block alone.
+- **Short functions.** JS functions do one thing and are short enough to read in one screen. No functions longer than ~30 lines. Shared logic is extracted and named clearly.
+- **Comments at boundaries.** Each logical section in every file has a short comment header (e.g. `/* --- Tag chips --- */`). Comments explain *why*, not *what*. No redundant comments that just restate the code.
+- **Generous whitespace.** Blank lines between rules in CSS, between functions in JS. Never cramped.
+- **Predictable structure.** CSS follows a consistent top-to-bottom order: reset → variables → global → layout → components → pages → responsive. JS follows: constants → state → data fetching → rendering helpers → page renderers → event wiring → boot.
+- **No cleverness.** Prefer explicit, readable code over clever one-liners. A developer returning after six months should be able to understand any line without decoding it.
+- **Minimal dependencies.** No frameworks, no build tools, no npm. Vanilla HTML, CSS and JS only. The fewer moving parts, the easier it is to edit a single file and see the result.
 
 ---
 

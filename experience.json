@@ -7,9 +7,10 @@
       "id": "kcl-phd",
       "title": "Computer Science (MPhil/PhD)",
       "tags": ["education"],
-      "orgs": ["kcl"],
+      "orgs": ["kcl", "drive-health"],
       "start": "2026-10",
-      "end": "ongoing"
+      "end": "ongoing",
+      "descriptor": "hey"
     },
 
     {
@@ -18,9 +19,9 @@
       "tags": ["education"],
       "orgs": ["imperial", "dyson-school"],
       "start": "2021-10",
-      "end": "2026-06",
+      "end": "2026-10",
       "descriptor": "Four-year integrated master's at the [[dyson-school]], [[imperial]]. Graduated with First Class Honours.",
-      "details": "Relevant modules: Computing 1: Introduction to Scientific Computing (88%, A*), Data Science (86%, A*), Robotics 1 (82%, A+), Engineering Mathematics (79%, A+), Computing 2: Applications (79%, A+), Sensing and Internet of Things (75%, A), Machine Learning (73%, A−), Design of Visual Systems / Computer Vision (70%, B+), Robotics 2: Applied Robotics (69%, B+)."
+      "details": "Design Engineering is an interdisciplinary degree. I completed a range of relevant modules: Computing 1: Introduction to Scientific Computing (88%, A*), Data Science (86%, A*), Robotics 1 (82%, A+), Engineering Mathematics (79%, A+), Computing 2: Applications (79%, A+), Sensing and Internet of Things (75%, A), Machine Learning (73%, A-), Design of Visual Systems / Computer Vision (70%, B+), Robotics 2: Applied Robotics (69%, B+).\n While here I took part in a range of activities including gaining experience in undergraduate teaching and research. \n I took medical leave 🏥 during my final year due to personal health challenges, which is why I completed the programme in 5 years instead of the standard 4."
     },
 
     {
@@ -37,10 +38,10 @@
       "id": "deepmind-research-ready",
       "title": "Machine Learning Research Internship",
       "tags": ["research"],
-      "orgs": ["birmingham", "google-deepmind"],
+      "orgs": ["birmingham"],
       "start": "2026-06",
       "end": "2026-08",
-      "descriptor": "Machine learning research internship at the [[vr-lab]], [[birmingham]], led by [[di-luca]], through the [[deepmind-rr]]."
+      "descriptor": "Machine learning research internship at the [[vr-lab]], [[birmingham]], led by [[di-luca]], through the [[deepmind-rr]] and [[bsure]]."
     },
 
     {
@@ -69,9 +70,9 @@
       "tags": ["teaching"],
       "orgs": ["imperial", "dyson-school"],
       "start": "2022-10",
-      "end": "2026-06",
+      "end": "2026-10",
       "descriptor": "Teaching assistant at the [[dyson-school]], [[imperial]].",
-      "details": "Mathematics & Introduction to Scientific Computing (2021/22); Data Science (2024/25; 2025/26); Computing Applications (2022/23; 2024/25; 2025/26)."
+      "details": "I supported the teaching of various modules including: Mathematics (2021/22), Introduction to Scientific Computing (2021/22); Data Science (2024/25; 2025/26); Computing Applications (2022/23; 2024/25; 2025/26)."
     },
 
     {
@@ -82,7 +83,7 @@
       "start": "2022-11",
       "end": "2026-11",
       "descriptor": "Supported access to education for students from under-represented backgrounds as a [[student-ambassador]] for [[imperial]].",
-      "details": "Campus tours; outreach workshops for prospective students (e.g. encouraging women in maths and STEM); school visits; STEM workshops covering practical maths and physics activities; makerspace sessions (3D printing, CAD); open days; mock interviews; higher education fairs."
+      "details": "I supported a range of actvities including leading campus tours; outreach workshops for prospective students (e.g. encouraging women in maths and STEM); school visits; STEM workshops covering practical maths and physics activities; makerspace sessions (3D printing, CAD); open days; mock interviews; higher education fairs."
     },
 
     {
@@ -92,7 +93,8 @@
       "orgs": ["fnd-hope"],
       "start": "2026-08",
       "end": "ongoing",
-      "descriptor": "Volunteer with the [[fnd-hope]] Research Collective."
+      "descriptor": "Volunteer with the [[fnd-hope]] Research Collective.",
+      "details": "I contribute to research to help improve information access for people with Functional Neurological Disorder and reduce inequity"
     },
 
     {

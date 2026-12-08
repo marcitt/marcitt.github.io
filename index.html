@@ -1,64 +1,96 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Marci Talbot</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page">
-    <header>
-      <div class="site-name">Marci Talbot</div>
-      <nav aria-label="Main">
-        <a href="#about" data-page="about">About me</a>
-        <a href="#experience" data-page="experience">My experience</a>
-        <a href="#footprint" data-page="footprint">Digital footprint</a>
-        <a href="#entities" data-page="entities">Entities</a>
-      </nav>
-    </header>
 
-    <main>
-      <section id="page-about" hidden>
-        <h1>About me</h1>
-        <div id="about-body"></div>
-      </section>
+  <!-- ===================== Site header ===================== -->
+  <header class="site-header">
+    <div class="content-width">
+      <span class="site-name">Marci Talbot</span>
+    </div>
+  </header>
 
-      <section id="page-experience" hidden>
-        <div class="controls">
-          <div class="segmented" role="group" aria-label="View">
-            <button type="button" data-view="chrono" aria-pressed="true">Chronological</button>
-            <button type="button" data-view="type" aria-pressed="false">By type</button>
-          </div>
-          <div class="filters" role="group" aria-label="Filter by tag">
-            <span id="tag-buttons"></span>
-            <button type="button" class="link-button" id="all-on">All on</button>
-            <button type="button" class="link-button" id="all-off">All off</button>
-          </div>
+  <!-- ===================== Navigation ===================== -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="content-width nav-inner">
+      <button class="nav-item" data-page="about"     aria-current="page">About me</button>
+      <button class="nav-item" data-page="experience"              >My experience</button>
+      <button class="nav-item" data-page="footprint"               >Digital footprint</button>
+      <button class="nav-item" data-page="entities"                >Entities</button>
+    </div>
+  </nav>
+  <div class="nav-rule content-width"></div>
+
+  <!-- ===================== Main content ===================== -->
+  <main id="main-content" class="content-width" role="main">
+
+    <!-- ---- About me ---- -->
+    <section id="page-about" class="page" hidden>
+      <h1 class="page-heading">About me</h1>
+      <div id="about-body"></div>
+    </section>
+
+    <!-- ---- Experience ---- -->
+    <section id="page-experience" class="page" hidden>
+
+      <!-- View switcher -->
+      <div class="view-switcher" role="group" aria-label="View">
+        <button class="view-btn" data-view="bytype"  aria-pressed="true" >By type</button>
+        <button class="view-btn" data-view="chrono"  aria-pressed="false">Chronological</button>
+      </div>
+
+      <!-- Tag filter row -->
+      <div class="filter-row" role="group" aria-label="Filter by type">
+        <!-- Tag buttons injected by JS -->
+        <div class="filter-tags" id="filter-tags"></div>
+        <div class="filter-controls">
+          <button class="filter-ctrl" id="btn-all-on" >All on</button>
+          <button class="filter-ctrl" id="btn-all-off">All off</button>
         </div>
-        <div class="detail-bar">
-          <button type="button" id="detail-toggle" class="switch" role="switch" aria-checked="false">
-            <span class="track"><span class="knob"></span></span>
-            <span>Show details</span>
-          </button>
-        </div>
-        <div id="experience-list"></div>
-      </section>
+      </div>
 
-      <section id="page-footprint" hidden>
-        <p class="note">Other places I pop up outside this website.</p>
-        <ul class="items" id="footprint-list"></ul>
-      </section>
+      <!-- Detail toggle (sticky) -->
+      <div class="detail-toggle-bar" id="detail-toggle-bar">
+        <button class="detail-toggle" id="detail-toggle" aria-pressed="false">
+          <span class="toggle-track" aria-hidden="true">
+            <span class="toggle-knob"></span>
+          </span>
+          <span class="toggle-label">Show details</span>
+        </button>
+      </div>
 
-      <section id="page-entities" hidden>
-        <p class="note">Named entities referenced across this website.</p>
-        <div id="entities-list"></div>
-      </section>
-    </main>
-  </div>
+      <!-- Entry list -->
+      <div id="experience-list"></div>
+
+    </section>
+
+    <!-- ---- Digital footprint ---- -->
+    <section id="page-footprint" class="page" hidden>
+      <p class="page-note">Other places I pop up outside this website.</p>
+      <div id="footprint-list"></div>
+    </section>
+
+    <!-- ---- Entities ---- -->
+    <section id="page-entities" class="page" hidden>
+      <div id="entities-list"></div>
+    </section>
+
+    <!-- ---- Error state ---- -->
+    <div id="page-error" class="page" role="alert" hidden>
+      <p>Couldn't load the page content. Check your connection and refresh to try again.</p>
+      <button class="btn-refresh" onclick="window.location.reload()">Refresh</button>
+    </div>
+
+  </main>
+
   <script src="script.js"></script>
 </body>
 </html>

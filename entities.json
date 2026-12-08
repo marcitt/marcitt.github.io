@@ -4,47 +4,50 @@
   "institutions": {
     "kcl": {
       "name": "King's College London",
-      "url": "https://www.kcl.ac.uk/"
+      "url": "https://www.kcl.ac.uk/",
+      "about": "Where I'm completing my PhD."
     },
     "imperial": {
       "name": "Imperial College London",
-      "url": "https://www.imperial.ac.uk/"
+      "url": "https://www.imperial.ac.uk/",
+      "about": "Where I completed my undergraduate studies."
     },
     "birmingham": {
       "name": "University of Birmingham",
-      "url": "https://www.birmingham.ac.uk/"
+      "url": "https://www.birmingham.ac.uk/",
+      "about": "Where I completed the Google DeepMind Research Ready programme."
     },
     "drive-health": {
       "name": "EPSRC Centre for Doctoral Training in Data-Driven Health",
       "short": "DRIVE-Health",
       "url": "https://www.drive-health.org.uk",
       "about": "EPSRC-funded CDT focused on data-driven approaches to health research, run by King's College London."
-    },
-    "google-deepmind": {
-      "name": "Google DeepMind",
-      "url": "https://deepmind.google/"
     }
   },
 
   "departments": {
     "kcl-informatics": {
       "name": "Department of Informatics",
-      "url": "https://www.kcl.ac.uk/informatics"
+      "url": "https://www.kcl.ac.uk/informatics",
+      "about": "Where I'm based at King's College London."
     },
     "dyson-school": {
       "name": "Dyson School of Design Engineering",
-      "url": "https://www.imperial.ac.uk/design-engineering/"
+      "url": "https://www.imperial.ac.uk/design-engineering/",
+      "about": "Where I was based at Imperial College London."
     },
     "imperial-enterprise-lab": {
       "name": "Imperial College Enterprise Lab",
-      "url": "https://www.imperialenterpriselab.com/"
+      "url": "https://www.imperialenterpriselab.com/",
+      "about": "Imperial's hub for entrepreneurship, supporting students and staff in turning ideas into ventures."
     }
   },
 
   "degrees": {
     "design-engineering": {
       "name": "Design Engineering (MEng)",
-      "url": "https://www.imperial.ac.uk/design-engineering/study/meng/"
+      "url": "https://www.imperial.ac.uk/design-engineering/study/meng/",
+      "about": "The four-year Imperial course combining engineering, design and business, which I graduated from with First Class Honours."
     }
   },
 
@@ -52,57 +55,68 @@
     "hcc-group": {
       "name": "Human-Centred Computing Group",
       "short": "HCC Group",
-      "url": "https://www.kingshcc.org/index.html"
+      "url": "https://www.kingshcc.org/index.html",
+      "about": "The research group at King's where I'm based for my PhD, focused on how people interact with technology."
     },
     "tact": {
       "name": "Total Communications Technologies to Support Accessible Communication",
       "short": "TACT",
-      "url": "https://tactproject.uk"
+      "url": "https://tactproject.uk",
+      "about": "A research project developing technologies to make communication more accessible."
     },
     "vr-lab": {
       "name": "VR Lab",
-      "url": "https://virtualrealitylab.netlify.app/"
+      "url": "https://virtualrealitylab.netlify.app/",
+      "about": "Where I was based at the University of Birmingham."
     }
   },
 
   "people": {
     "tim-neate": {
       "name": "Dr. Timothy Neate",
-      "url": "https://tdjneate.github.io/"
+      "url": "https://tdjneate.github.io/",
+      "about": "Reader in Informatics and Human Computer Interaction – my PhD supervisor."
     },
     "seray-ibrahim": {
       "name": "Dr. Seray Ibrahim",
-      "url": "https://www.kcl.ac.uk/people/seray-ibrahim"
+      "url": "https://www.kcl.ac.uk/people/seray-ibrahim",
+      "about": "Researcher at King's College London."
     },
     "di-luca": {
       "name": "Dr. Massimiliano Di Luca",
-      "url": "https://www.birmingham.ac.uk/staff/profiles/computer-science/di-luca-massimiliano"
+      "url": "https://www.birmingham.ac.uk/staff/profiles/computer-science/di-luca-massimiliano",
+      "about": "Researcher at the University of Birmingham working on human perception and virtual reality."
     }
   },
 
   "programmes": {
     "deepmind-rr": {
       "name": "Google DeepMind Research Ready Programme",
-      "url": "https://raeng.org.uk/programmes-and-prizes/programmes/uk-grants-and-prizes/support-for-research/research-ready/"
+      "url": "https://raeng.org.uk/programmes-and-prizes/programmes/uk-grants-and-prizes/support-for-research/research-ready/",
+      "about": "A Royal Academy of Engineering programme giving undergraduates hands-on AI research experience."
     },
     "bsure": {
       "name": "Birmingham Summer Undergraduate Research Experience",
       "short": "BSURE",
-      "url": "https://www.birmingham.ac.uk/about/college-of-engineering-and-physical-sciences/computer-science/about/bsure"
+      "url": "https://www.birmingham.ac.uk/about/college-of-engineering-and-physical-sciences/computer-science/about/bsure",
+      "about": "Birmingham's summer scheme placing undergraduates in research projects within Computer Science."
     },
     "urop-programme": {
       "name": "Undergraduate Research Opportunities Programme",
       "short": "UROP",
-      "url": "https://www.imperial.ac.uk/urop/"
+      "url": "https://www.imperial.ac.uk/urop/",
+      "about": "Imperial's scheme placing undergraduates in research projects alongside academics."
     },
     "we-innovate": {
       "name": "WE Innovate",
-      "url": "https://www.imperial.ac.uk/enterprise/staff/we-innovate/"
+      "url": "https://www.imperial.ac.uk/enterprise/staff/we-innovate/",
+      "about": "Imperial's programme supporting women entrepreneurs in developing their ventures."
     },
     "vcc-programme": {
       "name": "Venture Catalyst Challenge",
       "short": "VCC",
-      "url": "https://www.imperialenterpriselab.com/programmes/vcc/"
+      "url": "https://www.imperialenterpriselab.com/programmes/vcc/",
+      "about": "Imperial Enterprise Lab's startup challenge, where teams develop and pitch new venture ideas."
     },
     "hem": {
       "name": "Home Energy Model",
@@ -114,36 +128,42 @@
   "roles": {
     "student-ambassador": {
       "name": "Student Ambassador programme",
-      "url": "https://www.imperial.ac.uk/be-inspired/volunteering/outreach-student-ambassadors/"
+      "url": "https://www.imperial.ac.uk/be-inspired/volunteering/outreach-student-ambassadors/",
+      "about": "Imperial's outreach volunteering scheme, where students engage school pupils with university life and STEM."
     }
   },
 
   "organisations": {
     "fnd-hope": {
       "name": "FND Hope",
-      "url": "https://fndhope.org/"
+      "url": "https://fndhope.org/",
+      "about": "International charity supporting people living with functional neurological disorder."
     },
     "hda": {
       "name": "Huntington's Disease Association",
       "short": "HDA",
-      "url": "https://www.hda.org.uk/"
+      "url": "https://www.hda.org.uk/",
+      "about": "UK charity supporting people and families affected by Huntington's disease."
     },
     "bounceback": {
       "name": "Bounceback Food CIC",
       "url": "https://bouncebackfood.co.uk/",
-      "about": "Community interest company addressing food poverty through community food programmes."
+      "about": "Social enterprise addressing food poverty."
     },
     "blueshift": {
       "name": "BlueShift Education",
-      "url": "https://www.blueshift.education/"
+      "url": "https://www.blueshift.education/",
+      "about": "Education company running robotics and programming classes for children."
     },
     "q-bot": {
       "name": "Q-Bot",
-      "url": "https://www.q-bot.co/"
+      "url": "https://www.q-bot.co/",
+      "about": "Robotics company that insulates buildings to reduce home energy use."
     },
     "conclude": {
       "name": "Conclude",
-      "url": "https://www.weareconclude.com/"
+      "url": "https://www.weareconclude.com/",
+      "about": "Startup me and my coursemates founded in our final year."
     }
   }
 }
