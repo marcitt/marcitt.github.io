@@ -34,11 +34,7 @@
     "imperial-enterprise-lab": {
       "name": "Imperial College Enterprise Lab",
       "url": "https://www.imperialenterpriselab.com/",
-      "about": "Imperial's hub for entrepreneurship, supporting students and staff in launching ventures."
-    },
-    "imse": {
-      "name": "Institute for Molecular Science & Engineering",
-      "url": "https://www.imperial.ac.uk/molecular-science-and-engineering/"
+      "about": "Imperial's hub for entrepreneurship, supporting students and staff in launching ventures"
     }
   },
 
@@ -46,7 +42,7 @@
     "design-engineering": {
       "name": "Design Engineering (MEng)",
       "url": "https://www.imperial.ac.uk/design-engineering/study/meng/",
-      "about": "The four-year Imperial course combining engineering, design and business."
+      "about": "Four-year Imperial course combining engineering, design and business"
     }
   },
 
@@ -55,17 +51,18 @@
       "name": "Human-Centred Computing Group",
       "short": "HCC Group",
       "url": "https://www.kingshcc.org/index.html",
-      "about": "The research group at King's focusing on how people interact with technology."
+      "about": "Research group at King's focusing on how people interact with technology"
     },
     "tact": {
       "name": "Total Communications Technologies to Support Accessible Communication",
       "short": "TACT",
       "url": "https://tactproject.uk",
-      "about": "A research project developing technologies to make communication more accessible."
+      "about": "A research project developing technologies to make communication more accessible"
     },
     "vr-lab": {
-      "name": "VR Lab",
-      "url": "https://virtualrealitylab.netlify.app/"
+      "name": "Virtual Reality Lab",
+      "url": "https://virtualrealitylab.netlify.app/",
+      "about": "Lab at the University of Birmingham exploring virtual, augmented and mixed reality"
     }
   },
 
@@ -73,17 +70,17 @@
     "tim-neate": {
       "name": "Dr. Timothy Neate",
       "url": "https://tdjneate.github.io/",
-      "about": "Reader in Informatics and Human Computer Interaction (my PhD supervisor)"
+      "about": "Reader in Informatics and Human Computer Interaction"
     },
     "seray-ibrahim": {
       "name": "Dr. Seray Ibrahim",
       "url": "https://www.kcl.ac.uk/people/seray-ibrahim",
-      "about": "Lecturer at King's College London."
+      "about": "Lecturer in Digital Health at King's College London"
     },
     "di-luca": {
       "name": "Dr. Massimiliano Di Luca",
       "url": "https://www.birmingham.ac.uk/staff/profiles/psychology/diluca-massimiliano",
-      "about": "Associate Professor in Psychology and Computer Science."
+      "about": "Associate Professor in Psychology and Computer Science"
     }
   },
 
@@ -97,33 +94,29 @@
       "name": "Birmingham Summer Undergraduate Research Experience",
       "short": "BSURE",
       "url": "https://www.birmingham.ac.uk/about/college-of-engineering-and-physical-sciences/computer-science/about/bsure",
-      "about": "Birmingham's summer scheme placing undergraduates in research projects within Computer Science."
+      "about": ""
     },
     "urop-programme": {
       "name": "Undergraduate Research Opportunities Programme",
       "short": "UROP",
       "url": "https://www.imperial.ac.uk/urop/",
-      "about": "Imperial's scheme placing undergraduates in research projects alongside academics."
-    },
-    "ibm-z-datathon": {
-      "name": "IBM Z Datathon",
-      "url": "https://www.ibm.com/community/z/datathon/"
+      "about": ""
     },
     "we-innovate": {
       "name": "WE Innovate",
-      "url": "https://www.imperial.ac.uk/enterprise/staff/we-innovate/",
-      "about": "Imperial's programme supporting women entrepreneurs in developing their ventures."
+      "url": "https://www.imperialenterpriselab.com/programmes/we-innovate/",
+      "about": "Entrepreneurial competition supporting women-led startups"
     },
     "vcc-programme": {
       "name": "Venture Catalyst Challenge",
       "short": "VCC",
       "url": "https://www.imperialenterpriselab.com/programmes/vcc/",
-      "about": "Imperial Enterprise Lab's startup challenge, where teams develop and pitch new venture ideas."
+      "about": "Imperial's flagship entrepreneurial competition"
     },
     "hem": {
       "name": "Home Energy Model",
       "url": "https://www.gov.uk/government/consultations/home-energy-model-replacement-for-the-standard-assessment-procedure-sap",
-      "about": "UK Government's open-source Python simulation software replacing the Standard Assessment Procedure (SAP)."
+      "about": "UK Government's open-source Python simulation software replacing the Standard Assessment Procedure (SAP)"
     }
   },
 
@@ -131,7 +124,7 @@
     "student-ambassador": {
       "name": "Student Ambassador",
       "url": "https://www.imperial.ac.uk/be-inspired/volunteering/outreach-student-ambassadors/",
-      "about": "Imperial's outreach volunteering scheme, where students engage school pupils with university life and STEM."
+      "about": ""
     }
   },
 
@@ -139,37 +132,28 @@
     "fnd-hope": {
       "name": "FND Hope",
       "url": "https://fndhope.org/",
-      "about": "International charity supporting people living with functional neurological disorder."
+      "about": "International charity supporting people living with functional neurological disorder"
     },
     "hda": {
       "name": "Huntington's Disease Association",
-      "short": "HDA",
       "url": "https://www.hda.org.uk/",
-      "about": "UK charity supporting people and families affected by Huntington's disease."
-    },
-    "bounceback": {
-      "name": "Bounceback Food CIC",
-      "url": "https://bouncebackfood.co.uk/",
-      "about": "Social enterprise addressing food poverty."
-    },
-    "blueshift": {
-      "name": "BlueShift Education",
-      "url": "https://www.blueshift.education/",
-      "about": "Education company running robotics and programming classes for children."
+      "about": "UK charity supporting people and families affected by Huntington's disease"
     },
     "q-bot": {
       "name": "Q-Bot",
       "url": "https://www.q-bot.co/",
-      "about": "Robotics company that insulates buildings to reduce home energy use."
+      "about": "Robotics company that insulates buildings to reduce home energy use"
     },
     "conclude": {
       "name": "Conclude",
       "url": "https://www.weareconclude.com/",
-      "about": "Startup me and my coursemates founded in our final year at Imperial."
+      "about": "Startup me and my coursemates founded in our final year at Imperial"
     },
     "epcc": {
-      "name": "EPCC",
-      "url": "https://www.epcc.ed.ac.uk/"
+      "name": "Edinburgh Parallel Computing Centre",
+      "short": "EPCC",
+      "url": "https://www.epcc.ed.ac.uk/",
+      "about": "Supercomputing Centre in the UK – hosts ARCHER2"
     },
     "google-deepmind": {
       "name": "Google DeepMind",

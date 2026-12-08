@@ -3,11 +3,47 @@
         "id": "2026-10-graduation-post",
         "date": "2026-10",
         "title": "Graduation 🎓",
-        "descriptor": "A little post celebrating graduation.",
+        "descriptor": "A small post celebrating graduation.",
         "links": [
             {
                 "url": "https://www.linkedin.com/posts/marci-talbot-9272a4242_after-5-years-at-imperial-very-happy-to-have-ugcPost-7519752965021368320-Asr9/?utm_source=share&utm_medium=member_desktop&rcm=ACoAADwzAi8BwdwLpkf6c5R2B2VxPWzi3slclSs",
                 "label": "linkedin.com/posts/marci-talbot...↗"
+            }
+        ]
+    },
+    {
+        "id": "2026-10-tact-website",
+        "date": "2026-10",
+        "title": "Total Communications Technologies to Support Accessible Communication",
+        "descriptor": "I appear on the [[tact|short]] website as an affiliated researcher.",
+        "links": [
+            {
+                "url": "https://tactproject.uk/",
+                "label": "tactproject.uk ↗"
+            }
+        ]
+    },
+    {
+        "id": "2026-10-tim-neate-website",
+        "date": "2026-10",
+        "title": "Timothy Neate Website",
+        "descriptor": "I joined my supervisor's ([[tim-neate]]) team and appear on the team page.",
+        "links": [
+            {
+                "url": "https://tdjneate.github.io/team-and-joining.html",
+                "label": "tdjneate.github.io (Team) ↗"
+            }
+        ]
+    },
+    {
+        "id": "2026-06-vr-lab-website",
+        "date": "2026-06",
+        "title": "VR Lab Website",
+        "descriptor": "I joined the [[vr-lab]] at the [[birmingham]], and appear on their people page (under interns).",
+        "links": [
+            {
+                "url": "https://virtualrealitylab.netlify.app/author/marci-talbot/",
+                "label": "virtualrealitylab.netlify.app ↗"
             }
         ]
     },
@@ -27,7 +63,7 @@
         "id": "2026-10-fnd-hope",
         "date": "2026-10",
         "title": "FND Hope Recruitment for Studies 🧡",
-        "descriptor": "For my [[speech-access-figma-plugin|master's project]] I ran studies with people with motor disabilities, exploring digital technology access. FND Hope kindly hosted recruitment, which is now closed - but still visible online.",
+        "descriptor": "For my Master's Project I ran studies with people with motor disabilities, exploring digital technology access. FND Hope kindly hosted recruitment, which is now closed - but still visible online.",
         "links": [
             {
                 "url": "https://fndhope.org/fnd-research/advance-research/",
@@ -39,7 +75,7 @@
         "id": "2026-10-hda",
         "date": "2026-10",
         "title": "Huntington's Disease Association Recruitment for Studies 💚",
-        "descriptor": "For my [[speech-access-figma-plugin|master's project]] I ran studies with people with motor disabilities, exploring digital technology access. Huntington's Disease Association kindly hosted recruitment, which is now closed - but still visible online",
+        "descriptor": "For my Master's Project I ran studies with people with motor disabilities, exploring digital technology access. Huntington's Disease Association kindly hosted recruitment, which is now closed - but still visible online.",
         "links": [
             {
                 "url": "https://www.hda.org.uk/seecmsdownload/557/Speech%20accessibility%20tools%20for%20creative%20design%20-%20recruitment%20advertisement.pdf",
