@@ -15,6 +15,7 @@
 
 button {
   font: inherit;
+  color: inherit; /* phones otherwise show buttons in the system blue */
   cursor: pointer;
   background: none;
   border: none;
@@ -586,6 +587,16 @@ button.tag-chip[aria-pressed="false"] {
 /* --- Responsive: mobile (≤ 540px) --- */
 
 @media (max-width: 540px) {
+
+  /* On narrow screens, let long entity names wrap like normal text */
+  .entity-link {
+    white-space: normal;
+  }
+
+  /* No hover tilt on filter chips on mobile */
+  button.tag-chip:hover {
+    rotate: none;
+  }
 
   .content-width {
     padding-left: var(--space-md);
