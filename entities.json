@@ -4,15 +4,18 @@
   "institutions": {
     "kcl": {
       "name": "King's College London",
-      "url": "https://www.kcl.ac.uk/"
+      "url": "https://www.kcl.ac.uk/",
+      "about": "Russell Group university in central London"
     },
     "imperial": {
       "name": "Imperial College London",
-      "url": "https://www.imperial.ac.uk/"
+      "url": "https://www.imperial.ac.uk/",
+      "about": "Science, engineering, medicine and business university in London"
     },
     "birmingham": {
       "name": "University of Birmingham",
-      "url": "https://www.birmingham.ac.uk/"
+      "url": "https://www.birmingham.ac.uk/",
+      "about": "Russell Group university in Birmingham"
     },
     "drive-health": {
       "name": "EPSRC Centre for Doctoral Training in Data-Driven Health",
@@ -25,11 +28,13 @@
   "departments": {
     "kcl-informatics": {
       "name": "Department of Informatics",
-      "url": "https://www.kcl.ac.uk/informatics"
+      "url": "https://www.kcl.ac.uk/informatics",
+      "about": "King's computer science department, with research in AI, cybersecurity and human-computer interaction"
     },
     "dyson-school": {
       "name": "Dyson School of Design Engineering",
-      "url": "https://www.imperial.ac.uk/design-engineering/"
+      "url": "https://www.imperial.ac.uk/design-engineering/",
+      "about": "Imperial department teaching engineering, design and entrepreneurship through hands-on project work"
     },
     "imperial-enterprise-lab": {
       "name": "Imperial College Enterprise Lab",
@@ -57,7 +62,7 @@
       "name": "Total Communications Technologies to Support Accessible Communication",
       "short": "TACT",
       "url": "https://tactproject.uk",
-      "about": "A research project developing technologies to make communication more accessible"
+      "about": "UKRI Future Leaders Fellowship co-designing new technologies with people with communication disabilities"
     },
     "vr-lab": {
       "name": "Virtual Reality Lab",
@@ -94,13 +99,13 @@
       "name": "Birmingham Summer Undergraduate Research Experience",
       "short": "BSURE",
       "url": "https://www.birmingham.ac.uk/about/college-of-engineering-and-physical-sciences/computer-science/about/bsure",
-      "about": ""
+      "about": "Birmingham's summer scheme placing undergraduates in Computer Science research projects"
     },
     "urop-programme": {
       "name": "Undergraduate Research Opportunities Programme",
       "short": "UROP",
       "url": "https://www.imperial.ac.uk/urop/",
-      "about": ""
+      "about": "Imperial's summer scheme placing undergraduates in research projects alongside academics"
     },
     "we-innovate": {
       "name": "WE Innovate",
@@ -124,7 +129,7 @@
     "student-ambassador": {
       "name": "Student Ambassador",
       "url": "https://www.imperial.ac.uk/be-inspired/volunteering/outreach-student-ambassadors/",
-      "about": ""
+      "about": "Role supporting outreach and recruitment at Imperial"
     }
   },
 
@@ -157,7 +162,8 @@
     },
     "google-deepmind": {
       "name": "Google DeepMind",
-      "url": "https://deepmind.google/"
+      "url": "https://deepmind.google/",
+      "about": "AI research lab at Google"
     }
   }
 }
